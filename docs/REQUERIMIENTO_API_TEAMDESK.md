@@ -23,7 +23,8 @@ Confirmar por base cuáles están en uso y cuáles son obsoletas:
 - **Núcleo**: Students, Enrollments, Courses, Invoices, Credit Notes, Portfolio (cuotas), Teachers, Companies.
 - **Catálogo e inventario**: Products/Services, Programs, Classrooms, Inventory Management, Purchased Book Codes.
 - **Usuarios y plantillas**: Employees, Email Templates.
-- **Por aclarar** (no están en los 11 módulos; se migran como histórico si se confirma): International Exams, Microsoft Accounts, Pacients, Jotform Webhooks, Indexes, pruebases.
+- **Confirmadas por Cambridge**: International Exams, Indexes.
+- **Por aclarar** (no están en los 11 módulos; se migran como histórico si se confirma): Microsoft Accounts, Pacients, Jotform Webhooks, pruebases.
 
 Para cada base indicar si tiene tablas o columnas propias (sabemos que Valle tiene más campos y automatizaciones que las otras).
 
