@@ -58,6 +58,7 @@ Regla: ninguna acción queda muerta. Los botones de navegación llevan a su pant
 31. **Configuracion.html**. Tabs: sedes, catálogo de niveles y precios, tarifas de profesores, reglas de aprobación, parámetros.
 32. **AuditLog.html**. Filtros por usuario/acción/entidad/fecha/sede; registro de quién hizo qué, cuándo y desde dónde; alertas por exportaciones masivas, cambios de tarifa y descuentos fuera de regla.
 33. **Integraciones.html** (M11). Estado de Kommo, Moodle y Dora; API keys, webhooks, documentación; log de sincronización.
+    - **MarcarClase.html · Marcar clase con geolocalización** (propuesta fuera de alcance). El profesor inicia y termina la clase presencial desde el celular solo si está dentro del radio de la sede; reglas por sede y validación de Coordinación en Sesiones.
     - **Dora.html · Contabilidad · Dora** (M11). Dora factura: catálogo de servicios y productos anclados a su código y cuenta de Dora, formas de pago con datos obligatorios, sedes y establecimientos, retenciones de clientes, reportes y puesta en marcha. Ver `docs/SESION_CONTABILIDAD_24NOV.md`.
 
 ## Flujos principales (para validar con el cliente)
