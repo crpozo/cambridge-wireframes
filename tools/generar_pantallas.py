@@ -4819,7 +4819,8 @@ h1,h2,h3,h4{font-weight:600;line-height:var(--lh-tight)}
 .sidebar{width:232px;flex:none;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;gap:4px;position:sticky;top:0;height:100vh;overflow:hidden}
 .brand{display:flex;align-items:center;padding:4px 8px 16px;text-decoration:none}.brand img{width:100%;max-width:180px;height:auto;display:block}
 .brand-dark{justify-content:center}
-.sidebar nav{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin;padding-bottom:12px}
+.sidebar nav{flex:1;overflow-y:auto;min-height:0;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:12px}
+.sidebar nav::-webkit-scrollbar{display:none}
 .nav-area{display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:8px 10px 4px;font-size:var(--t-12);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);font-weight:600;cursor:pointer;list-style:none;user-select:none}.nav-area::-webkit-details-marker{display:none}.nav-area:hover{color:var(--ink)}
 .nav-caret{width:12px;height:12px;transform:rotate(90deg);transition:transform var(--dur-1) var(--ease);color:var(--mute)}details.nav-group:not([open]) .nav-caret{transform:rotate(0)}
 .nav-link{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:var(--r);color:var(--ink-2);text-decoration:none;font-size:var(--t-14);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid transparent;transition:background var(--dur-1) var(--ease)}
