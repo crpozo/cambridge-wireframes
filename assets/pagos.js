@@ -9,7 +9,7 @@
   function monto(line) {
     var ls = line.querySelectorAll('label');
     for (var i = 0; i < ls.length; i++) {
-      if (/^monto/i.test(ls[i].textContent.trim()) && ls[i].htmlFor) {
+      if (/^(monto|valor)/i.test(ls[i].textContent.trim()) && ls[i].htmlFor) {
         var e = document.getElementById(ls[i].htmlFor);
         return e ? e : null;
       }
@@ -57,13 +57,14 @@
   });
 
 
-  // Elegir un link del historial: llena autorización, link y monto del pago en línea
+  // Elegir un link del historial: llena pagador, autorización, recibo y valor del pago en línea
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (!t || !t.tagName || t.tagName !== 'SELECT') return;
     var lab = t.id && document.querySelector('label[for="' + t.id + '"]');
     if (!lab || !/^traer del historial/i.test(lab.textContent.trim())) return;
-    var m = /(LP-\d+).*\$([\d.,]+).*aut\.\s*(\d+)/.exec(t.options[t.selectedIndex].text);
+    var m0 = /LP-(\d+)\s*·\s*([^·]+?)\s*·\s*\$([\d.,]+).*aut\.\s*(\d+)/.exec(t.options[t.selectedIndex].text);
+    var m = m0 ? [m0[0], 'LP-' + m0[1], m0[3], m0[4]] : null;
     if (!m) return;
     var grupo = t.closest('.dep-group') || t.closest('[data-pago-line]');
     function poner(txt, val) {
@@ -71,7 +72,7 @@
         if (new RegExp('^' + txt, 'i').test(l.textContent.trim()) && l.htmlFor) { var i = document.getElementById(l.htmlFor); if (i) i.value = val; }
       });
     }
-    poner('código de autorización', m[3]); poner('link de pago', m[1] + ' · Datafast');
+    poner('autorización', m[3]); poner('nombre del pagador', m0[2]); poner('recibo', 'R-' + m0[1]);
     var linea = t.closest('[data-pago-line]');
     if (linea) { var mo = monto(linea); if (mo) { mo.value = parseFloat(m[2].replace(',', '')).toFixed(2); var box = linea.closest('[data-pagos]'); if (box) resumen(box); } }
     var tt = document.getElementById('wf-toast'); if (tt) { tt.textContent = 'Traído del historial: autorización ' + m[3] + ' y su comprobante'; tt.style.display = 'block'; setTimeout(function () { tt.style.display = 'none'; }, 2800); }

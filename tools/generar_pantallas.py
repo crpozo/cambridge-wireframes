@@ -1737,25 +1737,25 @@ def _comp():
 def pago_linea(n, metodo, monto, visible=True):
     """Una línea de pago: el método define qué datos se piden y si se adjunta comprobante. Fecha de cierre de caja = día en que Contabilidad lo revisa."""
     deps={
-     "Efectivo": form([("Recibo de caja","0432","text",None,False,"Automático"),("Entregado por","Camila Sánchez","text",None,False)],cols=2),
-     "Tarjeta de débito": form([("Datáfono","Datafast · Banco Pichincha","select",["Datafast · Banco Pichincha","Medianet · Produbanco"],True),("Tipo de tarjeta","Visa","select",["Visa","Mastercard","Diners Club","American Express","Discover"],True),("Lote","0193","text",None,True,"Con el lote Contabilidad cruza la liquidación del banco"),("Referencia","004512","text",None,True,"Está en el voucher, junto al lote"),("Número de autorización","209832","text",None,True,"Está en el voucher del datáfono")],cols=3)+_comp(),
-     "Tarjeta de crédito": form([("Datáfono","Datafast · Banco Pichincha","select",["Datafast · Banco Pichincha","Medianet · Produbanco"],True),("Tipo de tarjeta","Visa","select",["Visa","Mastercard","Diners Club","American Express","Discover"],True),("Lote","0193","text",None,True,"Con el lote Contabilidad cruza la liquidación del banco"),("Referencia","004512","text",None,True,"Está en el voucher, junto al lote"),("Número de autorización","209832","text",None,True,"Está en el voucher del datáfono"),("Tipo de pago","Corriente","select",["Corriente","Diferido 3 meses","Diferido 6 meses","Diferido 12 meses"],True)],cols=3)+_comp(),
-     "Depósito": form([("Banco","Banco Pichincha","select",["Banco Pichincha","Otro banco"],True),("Número de papeleta","55120","text",None,True),("Cuenta de destino","Cuenta de ahorros Cambridge · Quito","text",None,False,"Automático")],cols=3)+_comp(),
-     "Transferencia": form([("Banco de origen","Banco Pichincha","select",["Banco Pichincha","Otro banco (interbancaria)"],True,"Si es de otro banco, el número puede no coincidir con el del banco: se concilia por monto y fecha"),("Número de comprobante","928390","text",None,True,"Cópialo del comprobante que mandó el cliente"),("Cuenta de destino","Banco Pichincha · Quito","text",None,False,"Automático")],cols=3)+_comp(),
+     "Efectivo": form([("Recibo de caja","0432","text",None,False,"Automático"),("Persona que entrega el efectivo","Camila Sánchez","text",None,True)],cols=2),
+     "Tarjeta de débito": form([("Datáfono","Datafast · Banco Pichincha","select",["Datafast · Banco Pichincha","Medianet · Produbanco"],True),("Nombre de tarjeta","Visa","select",["Visa","Mastercard","Diners Club","American Express","Discover"],True),("Últimos 4 dígitos de la tarjeta","4821","text",None,True,"Nunca el número completo"),("Lote","0193","text",None,True,"Con el lote Contabilidad cruza la liquidación del banco"),("Referencia","004512","text",None,True,"Está en el voucher, junto al lote"),("Número de autorización","209832","text",None,False,"Opcional · está en el voucher")],cols=3)+_comp(),
+     "Tarjeta de crédito": form([("Datáfono","Datafast · Banco Pichincha","select",["Datafast · Banco Pichincha","Medianet · Produbanco"],True),("Nombre de tarjeta","Visa","select",["Visa","Mastercard","Diners Club","American Express","Discover"],True),("Últimos 4 dígitos de la tarjeta","4821","text",None,True,"Nunca el número completo"),("Lote","0193","text",None,True,"Con el lote Contabilidad cruza la liquidación del banco"),("Referencia","004512","text",None,True,"Está en el voucher, junto al lote"),("Tipo de pago","Corriente","select",["Corriente","Diferido 3 meses","Diferido 6 meses","Diferido 12 meses"],True)],cols=3)+_comp(),
+     "Depósito": form([("Número de documento","55120","text",None,True,"El de la papeleta"),("Persona que realiza el depósito","Andrés Pazmiño","text",None,True),("Cuenta donde se realiza el depósito","Banco Pichincha · ahorros Cambridge Quito","select",["Banco Pichincha · ahorros Cambridge Quito","Banco Pichincha · corriente Cambridge","Produbanco · corriente Cambridge"],True)],cols=3)+_comp(),
+     "Transferencia": form([("Número de documento","928390","text",None,True,"El del comprobante que mandó el cliente"),("Persona que realiza la transferencia","Sebastián Ríos","text",None,True),("Cuenta donde se realiza la transferencia","Banco Pichincha · corriente Cambridge","select",["Banco Pichincha · ahorros Cambridge Quito","Banco Pichincha · corriente Cambridge","Produbanco · corriente Cambridge"],True),("Banco de origen","Banco Pichincha","select",["Banco Pichincha","Otro banco (interbancaria)"],False,"Si es de otro banco, el número puede no coincidir con el del banco: se concilia por monto y fecha")],cols=2)+_comp(),
      "Nota de crédito": form([("Nota de crédito a aplicar","NC-000000313 · $25.00 · vigente","select",["NC-000000313 · $25.00 · vigente","NC-000000311 · $250.00 · vigente"],True,"Vigencia de 12 meses desde su emisión"),("Número de la nota","NC-000000313","text",None,False,"Automático")],cols=2),
-     "Pago en línea (link)": form([("Código de autorización","209832","text",None,True,"Está en el historial de links de pago"),("Link de pago","LP-4471 · Datafast","text",None,False)],cols=2)+field("Traer del historial de links","— elegir —","select",["— elegir —","LP-4471 · Andrea Villacís · $545.00 · aut. 209832","LP-4472 · Roberto Salgado · $225.00 · aut. 209833","LP-4475 · Martín Ortega · $160.00 · aut. 209835"],False,"Trae el código de autorización, el link y el comprobante; no hay que copiar nada")+_comp(),
+     "Pago en línea (link)": form([("Tipo","Nuvei","select",["Bendo","Nuvei","Datafast"],True,"La pasarela por la que pagó"),("Nombre del pagador","Andrea Villacís","text",None,True,"Quien realiza el pago; puede no ser el estudiante"),("Nombre de tarjeta","Visa","select",["Visa","Mastercard","Diners Club","American Express","Discover"],True),("Últimos 4 dígitos de la tarjeta","7714","text",None,True,"Nunca el número completo"),("Autorización","209832","text",None,True),("Recibo","R-4471","text",None,True,"El número de recibo de la pasarela")],cols=3)+field("Traer del historial de links","— elegir —","select",["— elegir —","LP-4471 · Andrea Villacís · $545.00 · aut. 209832","LP-4472 · Roberto Salgado · $225.00 · aut. 209833","LP-4475 · Martín Ortega · $160.00 · aut. 209835"],False,"Trae el pagador, la tarjeta, la autorización y el recibo; no hay que copiar nada")+_comp(),
      "Retención del cliente": form([("Comprobante de retención","001-001-000004521","select",["001-001-000004521 · Andes Logística S.A. · $9.80","001-002-000000877 · Textiles del Valle Cía. Ltda. · $17.50"],True,"Dora las baja del SRI; aquí solo se elige la que corresponde a la factura"),("Retención de renta","9.80","number",None,False,"Automático"),("Retención de IVA","0.00","number",None,False,"Automático")],cols=3),
      "Otro (cheque, cruce de cuentas, gift card)": form([("Tipo","Cheque","select",["Cheque","Cruce de cuentas","Gift card"],True),("Número del documento","000118","text",None,True)],cols=2)+_comp()}
     head='<div class="pago-head"><b>Pago '+str(n)+'</b>'+('' if n==1 else '<button type="button" class="btn btn-ghost" data-pago-del>Quitar</button>')+'</div>'
-    comun=form([("Monto",monto,"number",None,True,"Lo que paga con este método"),("Fecha del pago","2026-10-23","date",None,True),("Fecha de cierre de caja","2026-10-23","date",None,True,"El día en que se cierra la caja; Contabilidad revisa el pago con esa fecha")],cols=3)
+    comun=form([("Valor",monto,"number",None,True,"Lo que paga con este método"),("Fecha del pago","2026-10-23","date",None,True,"En una transferencia, la fecha de la transferencia"),("Fecha de cierre de caja","2026-10-23","date",None,True,"El día en que se cierra la caja; Contabilidad revisa el pago con esa fecha")],cols=3)
     return '<div class="pago-line" data-pago-line'+('' if visible else ' hidden')+'>'+head+dep_select("Método de pago",METODOS_PAGO,metodo,deps)+comun+'</div>'
 def pagos_bloque(total):
     t=float(total)
     lineas=pago_linea(1,"Transferencia",f"{t:.2f}")+pago_linea(2,"Tarjeta de crédito","0.00",False)+pago_linea(3,"Efectivo","0.00",False)
     tabla=table(["Método","Qué se registra","Comprobante adjunto"],[
-      ["Efectivo","recibo de caja (automático)","No"],["Tarjeta de débito","datáfono, tipo de tarjeta, lote, referencia y número de autorización del voucher","Sí · foto del voucher"],["Tarjeta de crédito","lo mismo, y si es corriente o diferido","Sí · foto del voucher"],
-      ["Depósito","banco y número de papeleta","Sí"],["Transferencia","banco de origen y número de comprobante","Sí · el del cliente"],["Nota de crédito","la nota que se aplica (vigencia de 12 meses)","No · queda ligada"],
-      ["Pago en línea (link)","código de autorización (referencia) del historial de links","Sí · se trae del historial"],["Retención del cliente","el comprobante de retención que Dora bajó del SRI","No · queda ligada"],["Otro","tipo (cheque, cruce de cuentas, gift card) y número","Sí"]],wide=0)
+      ["Efectivo","valor, fecha, recibo de caja y quién entrega","No"],["Depósito","valor, fecha, número de documento, quién deposita y cuenta de destino","Sí"],["Transferencia","valor, fecha de la transferencia, número de documento, quién transfiere y cuenta de destino","Sí · el del cliente"],
+      ["Tarjeta en físico (datáfono)","valor, fecha, nombre de tarjeta, últimos 4 dígitos, lote y referencia","Sí · foto del voucher"],["Pago en línea","valor, fecha, tipo (Bendo o Nuvei), pagador, nombre de tarjeta, últimos 4 dígitos, autorización y recibo","Sí · se trae del historial"],
+      ["Nota de crédito","la nota que se aplica (vigencia de 12 meses)","No · queda ligada"],["Retención del cliente","el comprobante de retención que Dora bajó del SRI","No · queda ligada"],["Otro","tipo (cheque, cruce de cuentas, gift card) y número","Sí"]],wide=0)
     return ('<div data-pagos data-total="'+f"{t:.2f}"+'">'+lineas
             +'<div class="pago-bar"><button type="button" class="btn btn-ghost" data-pago-add>Agregar otro método de pago</button><span class="pagos-sum" data-pagos-sum aria-live="polite"></span></div></div>'
             +'<details class="policy"><summary>Qué se pide según el método</summary>'+tabla+kv(("Fecha de cierre de caja","cada pago lleva el día de cierre con el que Contabilidad lo revisa"),("Comprobantes","quedan adjuntos al pago y a la factura; no hace falta imprimirlos ni pegarlos en hojas"),("En Dora","cada forma de pago va a su cuenta contable; sin los datos obligatorios no se puede guardar, así nadie registra una tarjeta como efectivo"))+'</details>'
@@ -4167,6 +4167,19 @@ def dash_share(items):
     tot=sum(v for _,v,_ in items)
     rows="".join(f'<div class="share"><div class="share-top"><span><i style="background:{c}"></i>{n}</span><b>${v:,}</b></div><div class="share-track"><div style="width:{v/tot*100:.0f}%;background:{c}"></div></div><span class="share-pct">{v/tot*100:.0f}% del total</span></div>' for n,v,c in items)
     return f'<div class="shares">{rows}</div>'
+_IND=[("Liquidez corriente","1,75","Activo corriente ÷ Pasivo corriente","$412,000 ÷ $236,000","Mayor a 1,0 · ideal 1,5 a 2,0","Dentro del ideal","ok","Capacidad de cubrir las deudas de corto plazo con los activos más líquidos"),
+      ("Capital de trabajo","$176,000","Activo corriente − Pasivo corriente","$412,000 − $236,000","Positivo","Positivo","ok","Dinero operativo disponible después de pagar las obligaciones inmediatas"),
+      ("Margen bruto por centro de costo","54,4%","(Ingresos CC − Costos directos CC) ÷ Ingresos CC × 100","($218,000 − $99,500) ÷ $218,000","Lo más alto posible según el sector","Cuenca por debajo del resto","warn","Rentabilidad directa de cada sede o línea, antes de los gastos administrativos generales"),
+      ("OPEX · gastos operativos","$74,000","Gastos administrativos + de ventas + generales","$38,400 + $21,600 + $14,000 · 33,9% de las ventas","Controlado y estable frente a las ventas","Estable","ok","Lo que cuesta mantener el negocio en marcha, sin el costo directo del servicio"),
+      ("ROA · rentabilidad sobre activos","9,0%","Utilidad neta ÷ Activo total × 100","$61,500 ÷ $684,000","Mayor a 5%","Sobre el mínimo","ok","Eficiencia para generar utilidad con todos los activos")]
+_CCM=[("Quito","$98,000.00","$41,200.00","$56,800.00","58,0%"),("Valle de los Chillos","$62,000.00","$27,900.00","$34,100.00","55,0%"),("Ambato","$38,000.00","$19,000.00","$19,000.00","50,0%"),("Cuenca","$20,000.00","$11,400.00","$8,600.00","43,0%")]
+def indices_fin():
+    """Índices financieros pedidos por Contabilidad (3 dic): cifras de ejemplo; en producción se leen de Dora."""
+    return (kpis([(n,v,r) for n,v,f,c,ideal,r,k,q in _IND])
+      +card("Índices financieros",table(["Indicador","Valor","Fórmula","Cálculo del período","Resultado ideal","Lectura"],[[c2(n,q),v,f,c,ideal,badge(r,k)] for n,v,f,c,ideal,r,k,q in _IND],wide=0)
+        +kv(("De dónde salen","de los saldos contables de Dora; la plataforma no lleva contabilidad"),("Estado",badge("Ejemplo · depende de la API de Dora","warn")+'<small> · las cifras son ficticias</small>')),extra=badge("Definidos por Contabilidad · 3 dic","ok"))
+      +card("Margen bruto por centro de costo",table(["Centro de costo","Ingresos","Costos directos","Margen bruto","Margen %"],[list(r) for r in _CCM],wide=0)
+        +kv(("Centro de costo","sede o línea de negocio; cada línea de factura ya lleva el suyo"),("Costos directos","profesores y libros del centro de costo")),extra=badge("Octubre 2026","navy")))
 page("DashboardEjecutivo.html","Dashboard ejecutivo",shell("Dashboard ejecutivo","Dashboard ejecutivo",
  rep_tabs("Dashboard ejecutivo"),
  filters(sel("Período",["2026 (ene–oct)","2025","Último trimestre"],w="170px"),sel("Comparar con",["2025","Sin comparación"],w="160px"),sel("Programa",["Todos","Adults","Teens","Kids"],w="130px")),
@@ -4175,6 +4188,7 @@ page("DashboardEjecutivo.html","Dashboard ejecutivo",shell("Dashboard ejecutivo"
  card("Aporte por sede al ingreso del año",dash_share([("Quito",204800,CH[0]),("Valle",116900,CH[1]),("Ambato",64700,CH[2])])+'<p class="share-note">Quito explica el 53% de los ingresos y crece 9%. Ambato necesita 2 cursos nuevos para llegar a la meta.</p>'),ratio="2fr 1fr"),
  two(card("Mix por programa y modalidad", stacked([("Adults",58),("Teens",24),("Kids",18)])+stacked([("Presencial",63),("Virtual",37)])),
  card("Funnel comercial (2026)", funnel([("Leads Kommo",2840),("Cotizaciones",1120),("Ventas",640),("Matriculados",598)]))),
+ only("ADM,GER",card("Índices financieros",table(["Indicador","Valor","Resultado ideal","Lectura"],[[n,v,ideal,badge(r,k)] for n,v,f,c,ideal,r,k,q in _IND],wide=0)+row(btn("Ver fórmulas y margen por centro de costo","Dora.html",kind="ghost")),extra=badge("Ejemplo · depende de la API de Dora","warn"))),
  card("Retención y avance de niveles", hbars([("Continúan al siguiente nivel",71),("Pausan (vuelven en 6 meses)",14),("Abandonan",15)],"")+progress(71,"Retención objetivo 2026: 75%")),
  subtitle="Vista gerencial, distinta de la reportería operativa"),"Dashboard ejecutivo")
 
@@ -4429,17 +4443,17 @@ _dora_serv=(filters(search("Buscar","Servicio, libro o cuenta",w="260px"),sel("T
    +kv(("Para qué","hoy toda factura llega a una sola cuenta de prestación de servicios; con cada ítem anclado a su servicio de Dora, la contabilidad sabe qué módulo o libro se vendió sin sacar otro reporte"),
        ("Carga masiva","el Excel exportado sirve para que el proveedor de Dora cargue todos los servicios y productos de una vez"),
        ("Regla","un ítem sin vincular no se puede facturar"),("Cuentas y códigos",badge("Ejemplo · el plan de cuentas lo define Contabilidad","warn"))))
-_dora_pago=(table(["Forma de pago","Datos obligatorios al cobrar","Cuenta en Dora","Cómo se confirma"],[
-     ["Efectivo","recibo de caja","Caja de la sede","conteo en el cierre de caja"],
-     ["Tarjeta de crédito o débito","tipo de tarjeta, lote, referencia y autorización","Tarjetas de crédito por cobrar","liquidación del banco, por lote"],
-     ["Pago en línea (link)","referencia (código de autorización)","Tarjetas de crédito por cobrar","liquidación de la pasarela, por referencia"],
-     ["Transferencia","banco de origen y número de comprobante","Bancos","Contabilidad la confirma contra el banco"],
-     ["Depósito","banco y número de papeleta","Bancos","Contabilidad lo confirma contra el banco"],
+_dora_pago=(table(["Forma de pago","Datos que se piden al cobrar","Cuenta en Dora","Cómo se confirma"],[
+     ["Efectivo","valor, fecha, recibo de caja y persona que entrega","Caja de la sede","conteo en el cierre de caja"],
+     ["Depósito","valor, fecha, número de documento, persona que deposita y cuenta de destino","Bancos","Contabilidad lo confirma contra el banco"],
+     ["Transferencia","valor, fecha de la transferencia, número de documento, persona que transfiere y cuenta de destino","Bancos","Contabilidad la confirma contra el banco"],
+     ["Tarjeta en físico (datáfono)","valor, fecha de pago, nombre de tarjeta, últimos 4 dígitos, lote y referencia","Tarjetas de crédito por cobrar","liquidación del banco, por lote"],
+     ["Pago en línea (Bendo, Nuvei)","valor, fecha de pago, tipo, nombre del pagador, nombre de tarjeta, últimos 4 dígitos, autorización y recibo","Tarjetas de crédito por cobrar","liquidación de la pasarela, por autorización"],
      ["Retención del cliente","comprobante de retención","Retenciones recibidas","Dora la baja del SRI"],
      ["Crédito","plazo y cuotas","Cuentas por cobrar · clientes","se cancela con cada cobro"],
-     ["Nota de crédito","la nota que se aplica","Cuentas por cobrar · clientes","queda ligada a la factura"]],wide=0)
+     ["Nota de crédito","la nota que se aplica","Cuentas por cobrar · clientes","queda ligada a la factura"]],wide=1)
    +kv(("Qué resuelve","si faltan los datos obligatorios el cobro no se guarda: ya no llegan tarjetas o transferencias registradas como efectivo y Contabilidad no corrige a mano"),
-       ("Lista definitiva",badge("Por confirmar con Contabilidad","warn")+'<small> · formas de pago y campos de cada una</small>')))
+       ("Lista de campos",badge("Definida por Contabilidad · 3 dic","ok")),("Tarjetas","solo se guardan los últimos 4 dígitos, nunca el número completo"),("Cuentas contables",badge("Ejemplo · el plan de cuentas lo define Contabilidad","warn"))))
 _dora_sedes=(table(["Sede","Establecimiento SRI","Punto de emisión","Centro de costo","Estado"],[
      ["Quito",'<span class="mono">001</span>','<span class="mono">001</span>',"Quito",badge("Configurado","ok")],
      ["Valle de los Chillos",'<span class="mono">002</span>','<span class="mono">001</span>',"Valle",badge("Configurado","ok")],
@@ -4461,28 +4475,27 @@ _dora_rep=(table(["Reporte","De dónde sale","Estado"],[
      ["Traducciones facturadas y cobradas por período","plataforma · para pagar al traductor",badge("Disponible","ok")],
      ["Horas y pagos a profesores, por mes y por año","plataforma · payment sheet",badge("Disponible","ok")],
      ["Inventario de libros y mercadería","plataforma · stock por sede",badge("Disponible","ok")],
-     ["Pérdidas y ganancias por centro de costo","Dora",badge("Por definir con Contabilidad","warn")],
-     ["Índices financieros (liquidez y otros)","Dora",badge("Por definir con Contabilidad","warn")]],wide=0)
+     ["Liquidez corriente, capital de trabajo, margen bruto por centro de costo, OPEX y ROA","Dora · pestaña Índices financieros",badge("Definidos · por validar la API","warn")]],wide=0)
    +row(btn("Arma tu reporte","ConstructorReportes.html"))
-   +kv(("Reportes financieros","se leen de Dora; Contabilidad enviará la lista de métricas y estados que necesita ver"),("Depende de",badge("Por validar","warn")+'<small> · lo que la API de Dora permita consultar</small>')))
+   +kv(("Reportes financieros","se leen de Dora; Contabilidad definió cinco índices (3 dic)"),("Depende de",badge("Por validar","warn")+'<small> · lo que la API de Dora permita consultar</small>')))
 _dora_inicio=(two(card("Quién hace qué",table(["Tarea","Dónde"],[
        ["Vender, matricular y cobrar","Plataforma"],["Emitir facturas y notas de crédito","Dora, con los datos que le envía la plataforma"],["Autorizar en el SRI","Dora"],
        ["Cierre de caja y confirmación de transferencias","Plataforma · Contabilidad revisa y da el acuse"],["Cruce de tarjetas con la liquidación del banco","Plataforma"],
        ["Retenciones, liquidaciones, proveedores, egresos y nómina","Dora"],["Asientos y estados financieros","Dora"]],wide=0),extra=badge("Dora es el sistema contable oficial","navy")),
      card("Puesta en marcha",flow([
        ("Validar la API de Dora","formas de pago, retenciones y cierres de caja: qué se puede enviar y leer","Pendiente","now"),
-       ("Lista de formas de pago y sus campos","la envía Contabilidad","Pendiente"),
+       ("Lista de formas de pago y sus campos","enviada por Contabilidad el 3 dic y aplicada al cobro","Recibida","done"),
        ("Crear los servicios y productos en Dora","carga masiva con el proveedor de Dora, desde diciembre","Pendiente"),
        ("Corte de inventario al 31 de diciembre","se carga en el sistema desde el 1 de enero","Pendiente"),
-       ("Lista de métricas y estados financieros","la envía Contabilidad","Pendiente"),
+       ("Índices financieros","cinco índices definidos por Contabilidad el 3 dic","Recibida","done"),
        ("Arranque de la facturación desde la plataforma","febrero de 2027, después de validar el prototipo","Previsto")],horizontal=False)))
    +card("Conexión",kv(("Estado",badge("Por validar · API de Dora","warn")),("Qué se envía a Dora","cliente, ítems con su servicio, sede (establecimiento y centro de costo), forma de pago con lote y referencia, y la causal en las notas de crédito"),
        ("Qué se recibe de Dora","número de la factura, clave de acceso, autorización del SRI, RIDE y XML, y las retenciones de clientes"),("Credenciales","las guarda el administrador; no se muestran en pantalla"))
        +row(btn("Probar conexión con Dora"),btn("Facturación en Dora y SRI","EnviosSRI.html",kind="ghost"))))
 page("Dora.html","Contabilidad · Dora",shell("Contabilidad · Dora","Contabilidad · Dora",
  kpis([("Ítems del catálogo",agg("count","doraserv"),"servicios y productos que se facturan"),("Vinculados con Dora",agg("count:Estado=Vinculado","doraserv"),"con código y cuenta contable"),("Falta crear en Dora",agg("count:Estado=Falta crear en Dora","doraserv"),"no se pueden facturar todavía",{"fset":"Estado=Falta crear en Dora"}),("API de Dora","Por validar","pendiente de la revisión técnica")]),
- tabs(["Catálogo","Formas de pago","Sedes","Retenciones","Reportes","Puesta en marcha"],"Catálogo",counts={"Retenciones":1},panels={
-  "Catálogo":_dora_serv,"Formas de pago":_dora_pago,"Sedes":_dora_sedes,"Retenciones":_dora_ret,"Reportes":_dora_rep,"Puesta en marcha":_dora_inicio}),
+ tabs(["Catálogo","Formas de pago","Sedes","Índices financieros","Retenciones","Reportes","Puesta en marcha"],"Catálogo",counts={"Retenciones":1},panels={
+  "Índices financieros":indices_fin(),"Catálogo":_dora_serv,"Formas de pago":_dora_pago,"Sedes":_dora_sedes,"Retenciones":_dora_ret,"Reportes":_dora_rep,"Puesta en marcha":_dora_inicio}),
  subtitle="Dora factura y lleva la contabilidad; aquí se ancla cada servicio, forma de pago y sede a lo que Dora necesita"),"Contabilidad · Dora")
 page("EnviosSRI.html","Envíos al SRI",shell("Facturación en Dora y SRI","Facturación",
  kpis([("En espera de envío",agg("count:Estado=En espera","envios"),"ventana de corrección de 2 h",{"fset":"Estado=En espera"}),("Sin subir",'<span data-cd-total>2</span>',"normalmente en 0: facturas que aún no salen"),

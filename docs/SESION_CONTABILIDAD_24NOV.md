@@ -31,9 +31,9 @@ Antes facturaba TeamDesk y solo "subía" la factura a Dora. Ahora **Dora factura
 | Pendiente | Responsable |
 |---|---|
 | Validar la API de Dora (formas de pago, retenciones, cierres de caja; emisión de facturas y notas de crédito) | Orkesta |
-| Lista de formas de pago y campos de cada una | Contabilidad |
+| ~~Lista de formas de pago y campos de cada una~~ | Contabilidad · **recibida el 3 dic y aplicada** |
 | Carga masiva de servicios y productos en Dora con su proveedor | Contabilidad |
-| Lista de métricas y estados financieros (pérdidas y ganancias por centro de costo, índices) | Contabilidad |
+| ~~Lista de métricas financieras~~ | Contabilidad · **recibida el 3 dic y aplicada** (cinco índices) |
 | Inventario al 31 de diciembre | Contabilidad |
 | Próxima sesión: nómina y parte administrativa (datos de colaboradores y alertas; sin automatizar pagos) | — |
 
@@ -42,4 +42,26 @@ Antes facturaba TeamDesk y solo "subía" la factura a Dora. Ahora **Dora factura
 - Los códigos de servicio, cuentas contables, establecimientos y centros de costo que se ven son ejemplos; el plan de cuentas lo define Contabilidad.
 - Se conserva la ventana de corrección de 2 horas antes de enviar la venta a Dora.
 - Asistencia de profesores: se modeló con **geolocalización de la sede** (`MarcarClase.html`, propuesta fuera del alcance del contrato): el profesor inicia y termina la clase presencial desde el celular solo si está dentro del radio de la sede (50 m por defecto, configurable), con ventana de 10 minutos; las virtuales las registra Moodle; lo que queda fuera del radio lo valida Coordinación en `Sesiones.html`. La ubicación se pide solo al marcar (sin seguimiento) y requiere el consentimiento del profesor. La opción de tablet no se modeló.
-- Reportes financieros leídos de Dora (pérdidas y ganancias por centro de costo, índices): no se modelaron; quedan por definir cuando Contabilidad envíe su lista.
+- Reportes financieros leídos de Dora: modelados con los cinco índices del documento del 3 dic, con cifras ficticias y la marca "Ejemplo · depende de la API de Dora".
+
+## Documento de Contabilidad · 3 dic 2026 · "Indicadores y lista de pagos"
+
+### Campos por forma de pago (aplicados en `pago_linea()` y en `Dora.html` → Formas de pago)
+| Forma de pago | Campos |
+|---|---|
+| Efectivo, depósito y transferencia | valor, fecha de transferencia, número de documento, persona que realiza el depósito, cuenta donde se realiza el depósito o la transferencia |
+| Tarjeta en físico cobrada con el datáfono | valor, nombre de tarjeta (Diners, Visa, American Express…), últimos 4 dígitos, fecha de pago, lote, referencia |
+| Pago en línea (Bendo, Nuvei) | valor, tipo (Bendo o Nuvei), nombre del pagador, fecha de pago, nombre de tarjeta, últimos 4 dígitos, autorización, recibo |
+
+Decisiones al aplicarlo: el campo "Monto" pasa a llamarse "Valor"; de la tarjeta solo se guardan los últimos 4 dígitos; en efectivo se pide quién entrega y el recibo de caja (no hay número de documento ni cuenta); se conserva "Datafast" como tercer tipo de pago en línea porque los links de pago del prototipo son de Datafast (confirmar si se retira); el número de autorización del voucher queda opcional en tarjeta física.
+
+### Índices financieros (`indices_fin()`, `_IND`, `_CCM`: `Dora.html` → Índices financieros y tarjeta en `DashboardEjecutivo.html`)
+| Indicador | Fórmula | Resultado ideal |
+|---|---|---|
+| Liquidez corriente | Activo corriente ÷ Pasivo corriente | Mayor a 1,0 (ideal 1,5 a 2,0) |
+| Capital de trabajo | Activo corriente − Pasivo corriente | Positivo |
+| Margen bruto por centro de costo | (Ingresos CC − Costos directos CC) ÷ Ingresos CC × 100 | Lo más alto posible según el sector |
+| OPEX | Gastos administrativos + de ventas + generales; ratio = OPEX ÷ Ventas × 100 | Controlado y estable frente a las ventas |
+| ROA | Utilidad neta ÷ Activo total × 100 | Mayor a 5 % |
+
+Las cifras del prototipo son ficticias y cuadran entre sí (ingresos por centro de costo = ventas del OPEX). En producción salen de los saldos de Dora, sujeto a su API.
