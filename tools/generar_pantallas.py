@@ -3580,6 +3580,16 @@ page("Sesiones.html","Sesiones",shell("Registro de sesiones","Sesiones",
 
 
 # ---- Marcar clase con geolocalización (propuesta, sesión con Contabilidad 24 nov) ----
+_MADM="ADM,GER,SUC,COO"
+_MARC=[
+  [c2("P. Gómez","Valle de los Chillos"),c2("Kids 2 Tarde","15:00–17:00 · aula V-1"),"Valle","14:57","17:01","En la sede · 14 m",badge("Terminada","ok")],
+  [c2("P. Gómez","Valle de los Chillos"),c2("Adults A2","18:00–20:00 · aula V-2"),"Valle","18:12","—","En la sede · 12 m · 12 min tarde",badge("Por validar","warn")],
+  [c2("L. Vega","Quito"),c2("Adults B1 Intensivo","16:00–18:00 · aula Q-3"),"Quito","15:58","—","En la sede · 9 m",badge("En curso","navy")],
+  [c2("R. Salazar","Quito"),c2("Kids 3","15:00–17:00 · aula Q-1"),"Quito","—","—","Sin señal · pidió validación",badge("Por validar","warn")],
+  [c2("A. Ortiz","Quito"),c2("Teens B1","17:00–19:00 · aula Q-2"),"Quito","—","—","No ha marcado · 40 min de atraso",badge("Sin marcar","bad")],
+  [c2("M. Castro","Ambato"),c2("Teens A2","16:00–18:00 · empresa del convenio"),"Ambato","16:03","—","Fuera del radio · 4,2 km",badge("Por validar","warn")],
+  [c2("D. Paredes","Ambato"),c2("Adults A1","14:00–16:00 · aula A-1"),"Ambato","13:55","16:00","En la sede · 21 m",badge("Terminada","ok")],
+  [c2("S. Mora","Valle de los Chillos"),c2("Business B2","19:00–21:00 · aula V-3"),"Valle","—","—","Empieza a las 19:00",badge("Programada","neutral")]]
 _geo=('<div data-geo data-radio="50"><div class="geo-top">'
   +'<div class="field"><label for="geo-sim">Demo · dónde está el profesor</label><select id="geo-sim" class="ctl" data-geo-sim><option value="12">En el aula · a 12 m de la sede</option><option value="38">En el parqueadero · a 38 m</option><option value="180">A dos cuadras · a 180 m</option><option value="4200">En su casa · a 4,2 km</option></select></div>'
   +'<button type="button" class="btn" data-geo-verificar>Verificar mi ubicación</button></div>'
@@ -3589,7 +3599,7 @@ _geo=('<div data-geo data-radio="50"><div class="geo-top">'
   +'<button type="button" class="btn btn-primary" data-geo-terminar aria-disabled="true" hidden>Terminar clase</button>'
   +'<span data-geo-ayuda hidden>'+btn("Pedir validación al coordinador",kind="ghost")+'</span></div></div>')
 page("MarcarClase.html","Marcar clase",shell("Marcar clase","Marcar clase",
- hero([("Profesor","P. Gómez"),("Clase","Adults A2 · presencial"),("Sede","Valle de los Chillos · aula V-2"),("Horario","Vie 23 oct · 18:00–20:00"),("Radio permitido","50 m alrededor de la sede"),("Ventana para iniciar","de 17:50 a 18:10")],
+ only("PRO","".join([hero([("Profesor","P. Gómez"),("Clase","Adults A2 · presencial"),("Sede","Valle de los Chillos · aula V-2"),("Horario","Vie 23 oct · 18:00–20:00"),("Radio permitido","50 m alrededor de la sede"),("Ventana para iniciar","de 17:50 a 18:10")],
    tag='<span class="badge badge-neutral" data-geo-estado>Sin iniciar</span>'+badge("Propuesta · fuera del alcance del contrato actual")),
  two(card("Marcar la clase",_geo,extra=badge("Solo dentro de la sede","navy")),
      card("Registro de hoy",'<ol class="proc" data-geo-log><li class="is-done"><span class="p-t">Kids 2 Tarde terminada</span><span class="p-d">17:01 · 2 horas · a 14 m de la sede</span></li><li class="is-done"><span class="p-t">Kids 2 Tarde iniciada</span><span class="p-d">14:57 · a 14 m de la sede</span></li></ol>'),ratio="3fr 2fr"),
@@ -3597,13 +3607,21 @@ page("MarcarClase.html","Marcar clase",shell("Marcar clase","Marcar clase",
    ["15:00–17:00",c2("Kids 2 Tarde","Valle · aula V-1"),"Presencial","Ubicación en la sede",badge("Terminada · 2 h","ok")],
    ["18:00–20:00",c2("Adults A2","Valle · aula V-2"),"Presencial","Ubicación en la sede",'<span data-geo-fila>'+badge("Sin iniciar","neutral")+'</span>'],
    ["20:00–21:00",c2("B1 Virtual","Quito · Moodle"),"Virtual","Sola, al entrar a la clase en Moodle",badge("Programada","neutral")]],wide=1)
-   +kv(("Presenciales","se marcan aquí, desde el celular, estando en la sede"),("Virtuales","no se marcan: Moodle registra la entrada y la salida"))),
- two(card("Cómo funciona",flow([("El profesor abre su clase del día","desde el celular, con su usuario"),("La plataforma pide la ubicación del celular","solo en ese momento"),("Compara con la ubicación de la sede","si está dentro del radio, deja iniciar la clase"),("Al terminar, vuelve a verificar","y calcula las horas dictadas y los minutos de atraso"),("Coordinación confirma","las sesiones confirmadas suman a la payment sheet; Contabilidad ya no revisa una por una")],horizontal=False)),
-     card("Reglas de la sede",only("ADM,GER,SUC,COO",form([("Sede","Valle de los Chillos","select",["Quito","Valle de los Chillos","Ambato","Cuenca"],True),("Radio permitido","50 m","select",["30 m","50 m","100 m","150 m"],True,"Distancia máxima a la ubicación de la sede"),("Ventana para iniciar","10 min antes y 10 min después","select",["5 min antes y 5 min después","10 min antes y 10 min después","15 min antes y 15 min después"],True),("Ventana para terminar","últimos 10 minutos","select",["últimos 5 minutos","últimos 10 minutos","últimos 15 minutos"],True)],cols=2)+row(btn("Guardar radio de la sede",None,True)))
+   +kv(("Presenciales","se marcan aquí, desde el celular, estando en la sede"),("Virtuales","no se marcan: Moodle registra la entrada y la salida")))])),
+ only(_MADM,kpis([("Clases presenciales hoy",agg("count","marc"),"en las sedes"),("En curso",agg("count:Estado=En curso","marc"),"marcadas dentro de la sede",{"fset":"Estado=En curso"}),("Terminadas",agg("count:Estado=Terminada","marc"),"con horas registradas",{"fset":"Estado=Terminada"}),("Por validar",agg("count:Estado=Por validar","marc"),"las decide Coordinación",{"fset":"Estado=Por validar"}),("Sin marcar",agg("count:Estado=Sin marcar","marc"),"ya pasó la hora de inicio",{"fset":"Estado=Sin marcar"})])
+  +tabs(["Profesores hoy","Por validar","Reglas de la sede","Cómo funciona"],"Profesores hoy",panels={
+   "Profesores hoy":filters(search("Buscar","Profesor o curso…"),sel("Estado",["Todos","En curso","Terminada","Por validar","Sin marcar","Programada"]),actions=btn("Exportar"))
+     +table(["Profesor","Clase","Sede","Inicio","Fin","Ubicación","Estado"],_MARC,sede=2,hide=(2,),tid="marc"),
+   "Por validar":table(["Sesión","Profesor","Qué pasó","Acción"],[
+     [c2("Teens A2 · Ambato","Vi 23 oct · 16:00"),"M. Castro",c2("Marcó a 4,2 km de la sede","motivo: clase en la empresa del convenio"),row(btn("Validar marcación",None,True),btn("Rechazar marcación",kind="ghost"),gap=8)],
+     [c2("Adults A2 · Valle","Vi 23 oct · 18:00"),"P. Gómez",c2("Inició 12 minutos tarde","dentro de la sede · se descuenta según la política"),row(btn("Validar marcación",None,True),btn("Rechazar marcación",kind="ghost"),gap=8)],
+     [c2("Kids 3 · Quito","Vi 23 oct · 15:00"),"R. Salazar",c2("Pidió validación: sin señal","no pudo verificar la ubicación al iniciar"),row(btn("Validar marcación",None,True),btn("Rechazar marcación",kind="ghost"),gap=8)]],wide=0),
+   "Reglas de la sede":only("ADM,GER,SUC,COO",form([("Sede","Valle de los Chillos","select",["Quito","Valle de los Chillos","Ambato","Cuenca"],True),("Radio permitido","50 m","select",["30 m","50 m","100 m","150 m"],True,"Distancia máxima a la ubicación de la sede"),("Ventana para iniciar","10 min antes y 10 min después","select",["5 min antes y 5 min después","10 min antes y 10 min después","15 min antes y 15 min después"],True),("Ventana para terminar","últimos 10 minutos","select",["últimos 5 minutos","últimos 10 minutos","últimos 15 minutos"],True)],cols=2)+row(btn("Guardar radio de la sede",None,True)))
        +kv(("Ubicación de la sede","la que está registrada en Configuración → Sedes, con Google Maps"),("Privacidad","la ubicación se pide solo al iniciar y al terminar; no hay seguimiento durante la clase ni fuera del horario, y el profesor da su consentimiento (LOPDP)"),
-           ("Sin señal o sin celular","el profesor pide validación y Coordinación decide"),("Clases fuera de la sede","empresas y convenios: se registra la ubicación del cliente como punto permitido"),("Fuera de alcance","requiere que el profesor use la plataforma desde el celular y permita la ubicación")))),
+           ("Sin señal o sin celular","el profesor pide validación y Coordinación decide"),("Clases fuera de la sede","empresas y convenios: se registra la ubicación del cliente como punto permitido"),("Fuera de alcance","requiere que el profesor use la plataforma desde el celular y permita la ubicación")),
+   "Cómo funciona":flow([("El profesor abre su clase del día","desde el celular, con su usuario"),("La plataforma pide la ubicación del celular","solo en ese momento"),("Compara con la ubicación de la sede","si está dentro del radio, deja iniciar la clase"),("Al terminar, vuelve a verificar","y calcula las horas dictadas y los minutos de atraso"),("Coordinación confirma","las sesiones confirmadas suman a la payment sheet; Contabilidad ya no revisa una por una")],horizontal=False)},counts={"Por validar":3})),
  '<script src="assets/asistencia.js"></script>',
- subtitle="El profesor inicia y termina su clase presencial desde el celular, y solo cuenta si está dentro de la sede"),"Marcar clase")
+ subtitle="Las clases presenciales se marcan desde el celular y solo cuentan dentro de la sede"),"Marcar clase")
 
 # 20 Ficha profesor
 prof_aside=f'''<aside class="profile"><div class="profile-cover"></div><div class="profile-body">{avatar("PG")}<div class="chips" style="justify-content:center;gap:8px"><span class="badge badge-navy">PRO-0042</span>{badge("Activo","ok")}</div><h2>Pablo Gómez</h2><span class="kpi-sub">Profesor por horas · desde feb 2024 · Quito y Valle</span>
