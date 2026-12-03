@@ -34,9 +34,10 @@
     bIni.hidden = iniciada; bFin.hidden = !iniciada || terminada;
     if (!verificado) {
       out.className = 'cc-res'; out.textContent = 'Verifica tu ubicación para poder marcar la clase.';
-      dist.textContent = '—'; bIni.setAttribute('aria-disabled', 'true'); bFin.setAttribute('aria-disabled', 'true');
+      dist.hidden = true; bIni.setAttribute('aria-disabled', 'true'); bFin.setAttribute('aria-disabled', 'true');
       ayuda.hidden = true; return;
     }
+    dist.hidden = false;
     dist.textContent = texto(m) + ' de la sede · radio permitido ' + radio + ' m';
     out.className = 'cc-res ' + (dentro ? 'is-ok' : 'is-bad');
     out.textContent = terminada ? 'Clase terminada: 2 horas registradas, pendientes de confirmar por Coordinación.'

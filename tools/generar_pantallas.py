@@ -3581,9 +3581,10 @@ page("Sesiones.html","Sesiones",shell("Registro de sesiones","Sesiones",
 
 # ---- Marcar clase con geolocalización (propuesta, sesión con Contabilidad 24 nov) ----
 _geo=('<div data-geo data-radio="50"><div class="geo-top">'
-  +'<div class="field"><label for="geo-sim">Demo · dónde está el profesor</label><select id="geo-sim" class="ctl" data-geo-sim><option value="12">En el aula · a 12 m de la sede</option><option value="38">En el parqueadero · a 38 m</option><option value="180">A dos cuadras · a 180 m</option><option value="4200">En su casa · a 4,2 km</option></select><small class="field-hint">En producción la distancia sale del GPS del celular</small></div>'
+  +'<div class="field"><label for="geo-sim">Demo · dónde está el profesor</label><select id="geo-sim" class="ctl" data-geo-sim><option value="12">En el aula · a 12 m de la sede</option><option value="38">En el parqueadero · a 38 m</option><option value="180">A dos cuadras · a 180 m</option><option value="4200">En su casa · a 4,2 km</option></select></div>'
   +'<button type="button" class="btn" data-geo-verificar>Verificar mi ubicación</button></div>'
-  +'<p class="geo-dist" data-geo-dist>—</p><p class="cc-res" data-geo-out aria-live="polite"></p>'
+  +'<p class="field-hint geo-hint">En producción la distancia sale del GPS del celular</p>'
+  +'<p class="geo-dist" data-geo-dist hidden></p><p class="cc-res" data-geo-out aria-live="polite"></p>'
   +'<div class="geo-acc"><button type="button" class="btn btn-primary" data-geo-iniciar aria-disabled="true">Iniciar clase</button>'
   +'<button type="button" class="btn btn-primary" data-geo-terminar aria-disabled="true" hidden>Terminar clase</button>'
   +'<span data-geo-ayuda hidden>'+btn("Pedir validación al coordinador",kind="ghost")+'</span></div></div>')
@@ -5427,7 +5428,9 @@ textarea.ctl{padding:10px 12px;resize:vertical;min-height:88px}select.ctl{appear
 .nowrap{white-space:nowrap}
 .vch-in{display:flex;gap:6px;flex-wrap:wrap}.vch-file{cursor:pointer;margin-left:6px}
 /* cierre de caja */
-.geo-top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:4px}.geo-top .field{flex:1 1 260px;margin:0}.geo-dist{font-family:var(--font-mono,monospace);font-size:var(--t-14);color:var(--mute)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.geo-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.geo-top .field{flex:1 1 260px;margin:0}.geo-top .btn{flex:none}.geo-hint{margin:6px 0 0}.geo-dist{margin:12px 0 0}.geo-dist[hidden]{display:none}[data-geo] .cc-res{margin-top:12px}
+@media(max-width:600px){.geo-top .btn,.geo-acc .btn{width:100%}}
+.geo-dist{font-family:var(--font-mono,monospace);font-size:var(--t-14);color:var(--mute)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .cc-res{margin:12px 0 0;padding:10px 14px;border-radius:var(--r);font-size:var(--t-14);font-weight:600;background:var(--surface-2);border:1px solid var(--line)}
 .cc-res.is-ok{color:var(--ok);background:var(--ok-50);border-color:var(--ok)}.cc-res.is-bad{color:var(--bad);background:var(--bad-50);border-color:var(--bad)}
 /* automatizaciones */
