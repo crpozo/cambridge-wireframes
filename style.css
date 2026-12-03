@@ -643,7 +643,7 @@ textarea.ctl{padding:10px 12px;resize:vertical;min-height:88px}select.ctl{appear
 /* cierre de caja */
 .geo-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.geo-top .field{flex:1 1 260px;margin:0}.geo-top .btn{flex:none}.geo-hint{margin:6px 0 0}.geo-dist{margin:12px 0 0}.geo-dist[hidden]{display:none}[data-geo] .cc-res{margin-top:12px}
 @media(max-width:600px){.geo-top .btn,.geo-acc .btn{width:100%}}
-.geo-dist{font-family:var(--font-mono,monospace);font-size:var(--t-14);color:var(--mute)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.geo-dist{font-size:var(--t-14);font-weight:600;color:var(--ink)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .cc-res{margin:12px 0 0;padding:10px 14px;border-radius:var(--r);font-size:var(--t-14);font-weight:600;background:var(--surface-2);border:1px solid var(--line)}
 .cc-res.is-ok{color:var(--ok);background:var(--ok-50);border-color:var(--ok)}.cc-res.is-bad{color:var(--bad);background:var(--bad-50);border-color:var(--bad)}
 /* automatizaciones */

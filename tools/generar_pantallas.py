@@ -3591,13 +3591,13 @@ _geo=('<div data-geo data-radio="50"><div class="geo-top">'
 page("MarcarClase.html","Marcar clase",shell("Marcar clase","Marcar clase",
  hero([("Profesor","P. Gómez"),("Clase","Adults A2 · presencial"),("Sede","Valle de los Chillos · aula V-2"),("Horario","Vie 23 oct · 18:00–20:00"),("Radio permitido","50 m alrededor de la sede"),("Ventana para iniciar","de 17:50 a 18:10")],
    tag='<span class="badge badge-neutral" data-geo-estado>Sin iniciar</span>'+badge("Propuesta · fuera del alcance del contrato actual")),
- card("Marcar la clase",_geo,extra=badge("Solo dentro de la sede","navy")),
+ two(card("Marcar la clase",_geo,extra=badge("Solo dentro de la sede","navy")),
+     card("Registro de hoy",'<ol class="proc" data-geo-log><li class="is-done"><span class="p-t">Kids 2 Tarde terminada</span><span class="p-d">17:01 · 2 horas · a 14 m de la sede</span></li><li class="is-done"><span class="p-t">Kids 2 Tarde iniciada</span><span class="p-d">14:57 · a 14 m de la sede</span></li></ol>'),ratio="3fr 2fr"),
  card("Mis clases de hoy",table(["Hora","Curso","Modalidad","Cómo se marca","Estado"],[
    ["15:00–17:00",c2("Kids 2 Tarde","Valle · aula V-1"),"Presencial","Ubicación en la sede",badge("Terminada · 2 h","ok")],
    ["18:00–20:00",c2("Adults A2","Valle · aula V-2"),"Presencial","Ubicación en la sede",'<span data-geo-fila>'+badge("Sin iniciar","neutral")+'</span>'],
    ["20:00–21:00",c2("B1 Virtual","Quito · Moodle"),"Virtual","Sola, al entrar a la clase en Moodle",badge("Programada","neutral")]],wide=1)
    +kv(("Presenciales","se marcan aquí, desde el celular, estando en la sede"),("Virtuales","no se marcan: Moodle registra la entrada y la salida"))),
- card("Registro de hoy",'<ol class="proc" data-geo-log><li class="is-done"><span class="p-t">Kids 2 Tarde terminada</span><span class="p-d">17:01 · 2 horas · a 14 m de la sede</span></li><li class="is-done"><span class="p-t">Kids 2 Tarde iniciada</span><span class="p-d">14:57 · a 14 m de la sede</span></li></ol>'),
  two(card("Cómo funciona",flow([("El profesor abre su clase del día","desde el celular, con su usuario"),("La plataforma pide la ubicación del celular","solo en ese momento"),("Compara con la ubicación de la sede","si está dentro del radio, deja iniciar la clase"),("Al terminar, vuelve a verificar","y calcula las horas dictadas y los minutos de atraso"),("Coordinación confirma","las sesiones confirmadas suman a la payment sheet; Contabilidad ya no revisa una por una")],horizontal=False)),
      card("Reglas de la sede",only("ADM,GER,SUC,COO",form([("Sede","Valle de los Chillos","select",["Quito","Valle de los Chillos","Ambato","Cuenca"],True),("Radio permitido","50 m","select",["30 m","50 m","100 m","150 m"],True,"Distancia máxima a la ubicación de la sede"),("Ventana para iniciar","10 min antes y 10 min después","select",["5 min antes y 5 min después","10 min antes y 10 min después","15 min antes y 15 min después"],True),("Ventana para terminar","últimos 10 minutos","select",["últimos 5 minutos","últimos 10 minutos","últimos 15 minutos"],True)],cols=2)+row(btn("Guardar radio de la sede",None,True)))
        +kv(("Ubicación de la sede","la que está registrada en Configuración → Sedes, con Google Maps"),("Privacidad","la ubicación se pide solo al iniciar y al terminar; no hay seguimiento durante la clase ni fuera del horario, y el profesor da su consentimiento (LOPDP)"),
@@ -5430,7 +5430,7 @@ textarea.ctl{padding:10px 12px;resize:vertical;min-height:88px}select.ctl{appear
 /* cierre de caja */
 .geo-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.geo-top .field{flex:1 1 260px;margin:0}.geo-top .btn{flex:none}.geo-hint{margin:6px 0 0}.geo-dist{margin:12px 0 0}.geo-dist[hidden]{display:none}[data-geo] .cc-res{margin-top:12px}
 @media(max-width:600px){.geo-top .btn,.geo-acc .btn{width:100%}}
-.geo-dist{font-family:var(--font-mono,monospace);font-size:var(--t-14);color:var(--mute)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.geo-dist{font-size:var(--t-14);font-weight:600;color:var(--ink)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .cc-res{margin:12px 0 0;padding:10px 14px;border-radius:var(--r);font-size:var(--t-14);font-weight:600;background:var(--surface-2);border:1px solid var(--line)}
 .cc-res.is-ok{color:var(--ok);background:var(--ok-50);border-color:var(--ok)}.cc-res.is-bad{color:var(--bad);background:var(--bad-50);border-color:var(--bad)}
 /* automatizaciones */
