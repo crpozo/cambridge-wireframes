@@ -641,6 +641,8 @@ textarea.ctl{padding:10px 12px;resize:vertical;min-height:88px}select.ctl{appear
 .nowrap{white-space:nowrap}
 .vch-in{display:flex;gap:6px;flex-wrap:wrap}.vch-file{cursor:pointer;margin-left:6px}
 /* cierre de caja */
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}.pay-group{border:1px solid var(--line);border-radius:8px;padding:8px 12px 10px;margin:0;min-width:0}.pay-group legend{font-size:var(--t-13);font-weight:600;color:var(--mute);padding:0 6px}
+.pay-item{display:flex;align-items:center;gap:10px;min-height:36px;font-size:var(--t-14);cursor:pointer}.pay-item span:first-of-type{flex:1;min-width:0}.pay-item .mono{color:var(--mute)}.pay-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.sim-params .field{flex:1 1 170px;margin:0}
 .geo-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.geo-top .field{flex:1 1 260px;margin:0}.geo-top .btn{flex:none}.geo-hint{margin:6px 0 0}.geo-dist{margin:12px 0 0}.geo-dist[hidden]{display:none}[data-geo] .cc-res{margin-top:12px}
 @media(max-width:600px){.geo-top .btn,.geo-acc .btn{width:100%}}
 .geo-dist{font-size:var(--t-14);font-weight:600;color:var(--ink)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}

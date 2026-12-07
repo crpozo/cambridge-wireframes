@@ -1821,6 +1821,9 @@ ACTIONS.update({
  "Nueva receta de material":("Se define el libro por defecto de un programa y nivel, su formato y si admite alternativa. Aplica a las ventas nuevas. "+AUDIT,None),
 })
 ACTIONS.update({
+ "Enviar solicitud de presupuesto":("La solicitud pasa a aprobación de Gerencia con su justificación y respaldo. El total se compara con el disponible del rubro. "+AUDIT,None),
+})
+ACTIONS.update({
  # Entrega digital de libros
  "Buscar entrega":("Se busca la entrega pendiente por nombre, cédula, matrícula o ISBN. Si el estudiante tiene varias, se listan para elegir.",None),
  "Crear entrega manual":("Para un libro vendido sin matrícula (factura suelta) o una reposición: se crea una entrega ligada a la factura, con el mismo flujo de firma y recibo.","EntregarLibro.html"),
@@ -3293,7 +3296,7 @@ ps=shell("Payment sheet · Octubre 2026","Profesores",
   ["M. Castro","Ambato","Por horas","20","40","$6.50","$260","$260","—",c2(badge("Por pagar","navy"),"aprobado por Académico")],
   ["S. Jiménez","Quito","Nómina","30","60","—","Salario","—","—","Nómina"],
   ["D. Paredes","Valle","Por horas","0","0","$6.00","$0","$120",badge("Factura sin sesiones","bad"),badge("Bloqueado","bad")]],sede=1,hide=(2,),tid="ps")+only("ADM,GER,CON",row(btn("Marcar como pagado",None,True)),False),
- two(card("Cómo se calcula", flow(["Sesiones confirmadas","× tarifa/hora","Monto a pagar","vs factura del profesor","Alertas"])+kv(("Sesiones","se generan al crear el curso, descontando feriados; one to one se liquida desde 10 h"),("Horas dictadas","virtuales por Moodle; presenciales por la marcación del profesor dentro de la sede (propuesta) y la confirmación de Coordinación"),("Actividades sin código de curso","payment sheet manual (talleres, mock, reemplazos)"),("Teacher of the Month","+5% sobre la payment sheet de la sede"),("Cierre","revisión mensual → correo al profesor → 3 días para observar → consolidación → factura del profesor"),("Pago","Académico aprueba las horas; Contabilidad cruza con la factura del profesor y marca Pagado con el número de factura y la fecha del egreso; el egreso se hace en Dora"),("Histórico","se puede consultar cualquier mes o el año completo"))),
+ two(card("Cómo se calcula", flow(["Sesiones confirmadas","× tarifa/hora","Monto a pagar","vs factura del profesor","Alertas"])+kv(("Sesiones","se generan al crear el curso, descontando feriados; one to one se liquida desde 10 h"),("Horas dictadas","virtuales por Moodle; presenciales por la marcación del profesor dentro de la sede (propuesta) y la confirmación de Coordinación"),("Actividades sin código de curso","payment sheet manual (talleres, mock, reemplazos)"),("Teacher of the Month","+5% sobre la payment sheet de la sede"),("Retención en la fuente","según el régimen del RUC del profesor: general 10 %; RIMPE negocio popular 0 %, con nota de venta"),("Cuadre del mes","hojas según la plataforma = hojas revisadas; lo que queda pendiente pasa al mes siguiente"),("Cierre","revisión mensual → correo al profesor → 3 días para observar → consolidación → factura del profesor"),("Pago","Académico aprueba las horas; Contabilidad cruza con la factura del profesor y marca Pagado con el número de factura y la fecha del egreso; el egreso se hace en Dora"),("Histórico","se puede consultar cualquier mes o el año completo"))),
      card("Alertas del mes", table(["Profesor","Alerta","Acción"],[["L. Vega","Factura $260 vs calculado $234 (+$26)",'<a href="FichaProfesor.html">Revisar sesiones</a>'],["R. Salas","Contrato vencido · 8 h registradas",btn("Renovar contrato",None,False,"Se renueva el contrato de R. Salas con la tarifa vigente de la tabla y vigencia hasta dic 2027. Al quedar vigente, sus 8 h registradas entran al pago de este mes. "+AUDIT,"FichaProfesor.html")],["D. Paredes","Factura $120 sin sesiones registradas",'<a href="Sesiones.html">Revisar sesiones</a>']]))),
  two(card("Novedades del mes · atrasos, cancelaciones y reemplazos", filters(sel("Tipo",["Todos","Atraso","Cancelación","Reemplazo"],w="150px"),actions=btn("Registrar novedad",None,True)+only("ADM,GER,SUC,COO",btn("Marcar Teacher of the Month"),True))
    +table(["Fecha","Profesor","Tipo","Novedad"],[
@@ -3723,24 +3726,47 @@ candidatos_tbl=table(["Candidato","Sede","Vacante","Etapa","Último paso","Respo
  [c2("Andrés Calle","Lic. en Educación"),"Ambato","Kids 1 Tarde","Revisión de CV",badge("Entrevista telefónica pendiente","neutral"),"Coord. Académica Ambato","6 días",VC],
  [c2("María José Vinueza","Lic. en Lingüística · CELTA · C1"),"Quito","Adults B2 Intensivo","Alta del profesor",badge("Aprobada · lista para crear perfil","ok"),"Coord. Académica Quito","hoy",VC],
  [c2("Luis Guamán","Tecnólogo · B2"),"Valle","Teens A2","Descartado",badge("No continúa · referencias","neutral"),"—","12 días",VC]],sede=1,hide=(1,),wide=0)
-hoja_ruta=table(["Tarea","Responsable","Cuándo","Estado"],[
- ["Correo de bienvenida con horario, sede y contacto de coordinación","Coord. Académica","Al aprobar la contratación",badge("Hecho","ok")],
- ["Crear cuenta de correo institucional y acceso a Drive de la sede","Asistencia Académica","Antes del primer día",badge("Hecho","ok")],
- ["Alta en Moodle New Edge, Cambridge One y GradeKeeper","Asistencia Académica","Antes del primer día",badge("Pendiente","warn")],
- ["Registro en el reloj de asistencia (tablet CAMB-CLOCK)","Coord. Administrativa","Primer día",badge("Pendiente","warn")],
- ["Entrega de credencial, locker y material del nivel","Coord. Administrativa","Primer día",badge("Pendiente","warn")],
- ["Inducción: políticas, payment sheet, reemplazos, atrasos y cancelaciones","Coord. Académica","Primera semana",badge("Pendiente","warn")],
- ["Agregar al grupo de WhatsApp de docentes de la sede","Coord. Académica","Primera semana",badge("Pendiente","warn")],
- ["Observación de la primera clase y retroalimentación","Coord. Académica","Al 20% del primer curso",badge("Programada","neutral")]],wide=0)
-fin_contrato=table(["Tarea","Responsable","Estado"],[
- ["Desvincular de cursos activos y reasignar profesor","Coord. Académica",badge("Hecho","ok")],
- ["Dar de baja en Moodle, Cambridge One, GradeKeeper y Teams","Asistencia Académica",badge("Hecho","ok")],
- ["Retirar correo institucional, Drive y grupos de WhatsApp","Asistencia Académica",badge("Pendiente","warn")],
- ["Entrega de reportes finales (notas, portafolio, End of level report)","Profesor",badge("Pendiente","warn")],
- ["Encuesta de salida","Coord. Académica",badge("Pendiente","warn")],
- ["Confirmar saldo por facturar y última payment sheet","Coord. Administrativa",badge("Pendiente","warn")],
- ["Devolución de locker, credencial y material","Coord. Administrativa",badge("Pendiente","warn")],
- ["Pago final y cierre del expediente","Dirección Administrativa",badge("Bloqueado hasta completar lo anterior","neutral")]],wide=0)
+_OK=badge("Hecho","ok"); _PE=badge("Pendiente","warn")
+hoja_ruta=table(["Tarea","Área","Estado"],[
+ ["Programa académico e inducción general","Coordinación Académica",_OK],
+ ["Correo de inicio para la apertura de cursos","Coordinación Académica",_OK],
+ ["Creación y manejo de los grupos de WhatsApp","Coordinación Académica",_PE],
+ ["Presentación del primer día","Coordinación Académica",_PE],
+ ["Material y plataformas","Coordinación Académica",_PE],
+ ["Follow up y End of level report","Coordinación Académica",_PE],
+ ["Portafolio","Coordinación Académica",_PE],
+ ["Contrato de servicios profesionales y anexo de responsabilidades New Edge","Coordinación Académica",_OK],
+ ["Cumplimiento del horario del proyecto académico","Coordinación Académica",_PE],
+ ["Project registration form","Asistencia Académica",_OK],
+ ["Hojas de pago, forma de facturación y fechas","Asistencia Académica",_PE],
+ ["Asignación de locker (opcional)","Asistencia Académica",_PE],
+ ["Fotografía de registro","Asistencia Académica",_PE],
+ ["Envío del video institucional del primer día","Asistencia Académica",_PE],
+ ["Entrega de gafete y obsequio","Asistencia Académica",_PE],
+ ["Código de vestimenta sugerido","Asistencia Académica",_PE],
+ ["Ficha del profesor creada en la plataforma","Asistencia Académica",_OK],
+ ["Verificar la ficha digital","Coordinación Administrativa",_PE],
+ ["Entregar los datos de facturación de la empresa","Coordinación Administrativa",_PE],
+ ["Revisar el RUC: actividad y porcentaje de retención","Coordinación Administrativa",_PE],
+ ["Cuidado de los equipos a su cargo","Coordinación Administrativa",_PE],
+ ["Política de protección de datos personales","Coordinación Administrativa",_PE],
+ ["Hoja de ruta aceptada por el profesional","Coordinación Administrativa",badge("Al terminar la inducción","neutral")]],wide=0)
+fin_contrato=table(["Tarea","Área","Estado"],[
+ ["Desvinculación de cursos","Coordinación Académica",_OK],
+ ["Baja de la plataforma institucional (automática al quedar sin cursos)","Coordinación Académica",_OK],
+ ["Retiro del correo institucional","Coordinación Académica",_PE],
+ ["Retiro del acceso a las carpetas compartidas","Coordinación Académica",_PE],
+ ["Salida de los grupos de WhatsApp","Coordinación Académica",_PE],
+ ["Reporte académico de los cursos asignados, con calificaciones","Coordinación Académica",_PE],
+ ["Reportes finales (feedback académico) de los cursos","Coordinación Académica",_PE],
+ ["Encuesta final a los estudiantes","Coordinación Académica",_PE],
+ ["Validar que terminó el último proyecto asignado","Asistencia Académica",_OK],
+ ["Saldo pendiente por facturar","Asistencia Académica",_PE],
+ ["Retiro de la llave del locker, el gafete y la vestimenta (si se entregaron)","Asistencia Académica",_PE],
+ ["Correo de agradecimiento","Asistencia Académica",_PE],
+ ["Pago del saldo pendiente","Coordinación Administrativa y Contabilidad",badge("Bloqueado hasta completar lo anterior","neutral")],
+ ["Revisión de la desactivación de accesos","Coordinación Administrativa y Contabilidad",_PE],
+ ["Checklist aceptado por el profesional","Coordinación Administrativa y Contabilidad",_PE]],wide=0)
 page("ContratacionProfesores.html","Contratación de profesores",shell("Contratación de profesores","Profesores",
  stages('<b>'+sv(8,4,3,1,0)+' candidatos en proceso</b><span class="sync-ok">Manual de contratación de servicios profesionales · 2026</span>',[
    ("Selección",sv(3,1,1,1,0),"CV, llamada, referencias","var(--info)","Selección"),
@@ -3757,7 +3783,7 @@ page("ContratacionProfesores.html","Contratación de profesores",shell("Contrata
      +kv(("Visible para todas las sedes","si un candidato vuelve a postular en otra sede, el coordinador ve hasta dónde llegó y por qué no siguió"),("Motivo obligatorio","al descartar o al detener el proceso"),("Antes","no quedaba registro: la ficha solo se creaba al contratar")),
   "Etapas del proceso": card("Del anuncio a la primera clase", flow(ETAPAS_CONTRATACION)+kv(("Regla","ningún profesor recibe cursos ni entra a la payment sheet sin pay scale aprobado y documentos habilitantes completos"),("Quién crea el perfil","Coordinación Académica, al llegar a la etapa de alta; la autorización ya ocurrió en las etapas anteriores"),("Formatos","D-SGC-001 banco de preguntas · FT-SGC-002 informe de entrevista · D-SGC-002 rúbrica de clase demostrativa · formato de referencias"))),
   "Documentos habilitantes": card("Expediente del profesor", table(["Documento","Obligatorio","Quién lo revisa"],[[d,badge("Sí","navy") if r else badge("Opcional","neutral"),"Coord. Administrativa" if d in ("RUC activo (servicios profesionales)","Pay scale firmado","Contrato civil de servicios firmado") else "Coord. Académica"] for d,r in DOCS_HABILITANTES],wide=0)+kv(("Sin RUC","no se puede emitir la factura de servicios profesionales: la payment sheet queda retenida"),("Antecedentes penales","vigencia máxima 6 meses al momento de la contratación"))),
-  "Hoja de ruta de inducción": card("Hoja de ruta · María José Vinueza · Adults B2 Intensivo · Quito", hoja_ruta+kv(("Avance","2 de 8 tareas"),("Primer día","3 nov 2026"),("Responsables","Coord. Académica · Asistencia Académica · Coord. Administrativa"))),
+  "Hoja de ruta de inducción": card("Hoja de ruta · María José Vinueza · Adults B2 Intensivo · Quito", hoja_ruta+kv(("Avance","5 de 23 tareas"),("Primer día","3 nov 2026"),("Responsables","Coord. Académica · Asistencia Académica · Coord. Administrativa"))),
   "Finalización de contrato": card("Checklist de finalización · R. Salas · Ambato", fin_contrato+kv(("Motivo","contrato vencido · no renueva"),("Última sesión","30 sep 2026"),("Regla","el pago final se libera cuando todas las tareas están completas"))),
  }),
  subtitle="Pipeline de selección, evaluación, aprobaciones, alta e inducción; cada etapa con su responsable y formato"),"Contratación de profesores")
@@ -3769,6 +3795,22 @@ rubrica=table(["Aspecto","Puntaje (1–5)","Observación"],[
  ["d) Lenguaje y destrezas",'<span class="mono">4</span>',"Lenguaje claro; retroalimentación oportuna"],
  ["e) Manejo de clase",'<span class="mono">3</span>',"Transiciones lentas entre actividades"],
  ["f) Evaluación y retroalimentación",'<span class="mono">4</span>',"Comprobó comprensión al final de cada actividad"]],wide=0)
+
+# Pay scale: misma estructura de la calculadora que usa hoy Coordinación (criterio, calificación, valor).
+_PAY=[("Título",[("t1","Licenciatura en enseñanza de inglés",1.20,True),("t2","Maestría en enseñanza de inglés",1.60,False)]),
+ ("Certificados internacionales",[("c1","C2 · TOEFL, IELTS o Cambridge",0.25,False),("c2","C1 · TOEFL, IELTS o Cambridge",0.20,True),("c3","B2 · TOEFL, IELTS o Cambridge",0.15,False),("c4","TKT",0.10,True),("c5","TEFL o TESOL",0.10,False),("c6","CELTA",0.30,False),("c7","DELTA",0.40,False)]),
+ ("Experiencia",[("e1","Al menos un año de experiencia docente",0.10,True),("h1","Cada 2.400 horas con nosotros",0.20,False),("h2","Cada 4.800 horas con nosotros",0.20,False)]),
+ ("Rendimiento interno",[("r1","Deserción menor a 1 estudiante por nivel",0.10,False),("r2","Evaluación de desempeño mayor a 9,00",0.10,False)])]
+def _pay_calc():
+    grupos="".join(f'<fieldset class="pay-group"><legend>{g}</legend>'+"".join(f'<label class="pay-item"><input type="checkbox" class="chk" data-crit="{k}" data-v="{v}"{" checked" if on else ""}><span data-crit-label>{l}</span><span class="mono" data-crit-val>+{v:.2f}</span></label>' for k,l,v,on in its)+'</fieldset>' for g,its in _PAY)
+    return ('<div data-tar><div class="filters sim-params">'
+     '<label class="field">Tabla<select class="ctl" data-t="tabla"><option value="qv" selected>Quito y Valle</option><option value="amb">Ambato</option></select><span class="field-hint">cada tabla tiene su tarifa base</span></label>'
+     '<label class="field">Perfil<select class="ctl" data-t="perfil"><option value="cert" selected>Certificado</option><option value="nocert">No certificado</option><option value="nativo">Nativo</option></select></label>'
+     '<label class="field">Tarifa base ($/h)<input type="number" class="ctl" data-t="base" value="5.00" step="0.25" min="0"></label>'
+     '<label class="field">Negociable<select class="ctl" data-t="pct"><option value="0">0 % menos</option><option value="5" selected>5 % menos</option><option value="10">10 % menos</option></select><span class="field-hint">margen bajo la tarifa calificada</span></label>'
+     '<label class="field">Presencial acordada ($/h)<input type="number" class="ctl" data-t-acordada value="6.40" step="0.05" min="0"><span class="field-hint">la virtual es 10 % menos, mínimo $5.00</span></label>'
+     '</div><div class="pay-grid">'+grupos+'</div>'
+     '<div class="pay-foot"><button type="button" class="btn btn-ghost" data-tar-reset>Reiniciar valores</button>'+badge("Tablas de No certificado, Nativo y Ambato · por validar","warn")+'</div></div>')
 page("DetalleCandidato.html","Detalle candidato",shell("Daniela Paredes · candidata","Profesores",
  hero([("Vacante","Teens B1 Virtual · Valle · Lu-Ju 17:00–19:00"),("Perfil","Lic. en Educación · TKT 2023 · B2 First"),("Nivel de inglés","C1 (autoevaluación) · MOCK pendiente"),("Experiencia","3 años · colegio y academia"),("Origen","LinkedIn · 8 oct 2026"),("Responsable","Coord. Académica Valle")],
   btn("Registrar resultado de clase demostrativa",None,True)+btn("Agendar MOCK")+more_menu(btn("Descartar candidato",None,False,kind="danger")+btn("Reprogramar demo")+btn("Descargar expediente")),
@@ -3777,9 +3819,11 @@ page("DetalleCandidato.html","Detalle candidato",shell("Daniela Paredes · candi
      card("Entrevista de contratación · FT-SGC-002", kv(("Fecha","15 oct 2026 · 45 min"),("Entrevistó","Coord. Académica Valle"),("Trayectoria","3 años en colegio bilingüe y academia; Kids y Teens"),("Conocimiento docente","Enfoque comunicativo, TKT; sin experiencia en exámenes internacionales"),("Manejo de clase","Rutinas claras con niños; poca experiencia con adolescentes"),("Enseñanza virtual","Zoom y Teams; usa Kahoot y Wordwall"),("Desarrollo profesional","Quiere CELTA en 2027"),("Expectativas","15–20 h/semana en la tarde; disponible sábados"),("¿Continúa el proceso?",badge("Sí","ok")))
        +table(["Referencia","Llamada","Resultado"],[[c2("Colegio Los Andes · Coordinadora","Laboral · 2023–2025"),c2("16 oct 10:20","Coord. Académica Valle"),badge("Favorable","ok")],[c2("Academia Speak Up · Directora","Laboral · 2021–2023"),c2("16 oct 11:05","Coord. Académica Valle"),badge("Favorable","ok")],[c2("Referencia personal","Personal"),c2("Sin llamar","vence el 24 oct"),badge("Pendiente","warn")]],wide=0)+row(btn("Registrar llamada de referencia")))),
  card("Clase demostrativa · rúbrica D-SGC-002", rubrica+kv(("Total","24 / 30 · promedio 4.0"),("Mínimo para continuar","3.5 de promedio y ningún aspecto en 1"),("Retroalimentación","entregar por escrito al candidato con fortalezas y áreas de mejora"))+'<p class="plain">La rúbrica se llena durante la clase de 30 minutos frente a un grupo real o simulado. El puntaje promedio y las observaciones quedan en el expediente y los ve Dirección General Académica en la entrevista formal.</p>'),
- two(card("Calculadora de tarifa", '<div data-tar><div class="filters sim-params">\n<label class="field" style="width:180px">Perfil<select class="ctl" data-t="perfil"><option data-base="4.50" data-max="6.00">No certificado</option><option data-base="5.00" data-max="7.50" selected>Certificado</option><option data-base="6.00" data-max="9.00">Nativo</option></select><span class="field-hint">define la base</span></label>\n<label class="field" style="width:180px">Sede<select class="ctl" data-t="sede"><option data-add="0">Quito</option><option data-add="-0.50" selected>Valle de los Chillos</option><option data-add="-0.50">Ambato</option></select><span class="field-hint">cada sede tiene su tabla</span></label>\n<label class="field" style="width:180px">Título<select class="ctl" data-t="titulo"><option data-add="0">Sin título afín</option><option data-add="0.50" selected>Tercer nivel en educación o idiomas</option><option data-add="1.00">Maestría afín</option></select></label>\n<label class="field" style="width:180px">Certificación docente<select class="ctl" data-t="cert"><option data-add="0">Ninguna</option><option data-add="0.25" selected>TKT</option><option data-add="0.75">CELTA o equivalente</option></select></label>\n<label class="field" style="width:180px">Nivel de inglés<select class="ctl" data-t="nivel"><option data-add="0">B2</option><option data-add="0.25" selected>C1</option><option data-add="0.50">C2</option></select><span class="field-hint">resultado del MOCK</span></label>\n<label class="field" style="width:180px">Experiencia<select class="ctl" data-t="exp"><option data-add="0">Menos de 2 años</option><option data-add="0.25" selected>De 2 a 5 años</option><option data-add="0.50">Más de 5 años</option></select></label>\n<label class="field" style="width:180px">Tarifa acordada ($/h)<input type="number" class="ctl" data-t-acordada value="6.00" step="0.25" min="0"><span class="field-hint">lo negociado con el candidato</span></label></div></div>'
-       +kv(("Tarifa sugerida",'<b data-to="sug">—</b>'),("Rango de negociación",'<span data-to="rango">—</span>'),("Tarifa acordada",'<span data-to="est" class="badge badge-neutral">—</span>'),("Valores de la tabla",badge("Por validar","warn")))
-       +info_line("Al elegir el perfil se cargan sus campos; la tarifa pasa sola a la ficha y a los contratos, nadie la vuelve a digitar.")
+ two(card("Calculadora de tarifa (pay scale)", _pay_calc()
+       +kv(("Bonificaciones",'<span class="mono" data-to="bon">—</span>'),("Tarifa calificada",'<b data-to="sug">—</b>'),("Valor negociable",'<span data-to="neg">—</span>'),("Tarifa virtual",'<span data-to="vir">—</span>'),("Tarifa presencial acordada",'<span data-to="est" class="badge badge-neutral">—</span>'))
+       +'<div data-tar-ger hidden>'+form([("Motivo de la excepción","","textarea",None,True,"lo escribe quien pide la excepción; lo aprueba Gerencia")],cols=1)+'</div>'
+       +flow([("Elabora","Coordinación Académica","","done"),("Revisa","Administrador de la sede","","now"),("Aprueba","Dirección Administrativa","","")],horizontal=True)
+       +info_line("Sin la aprobación final de Dirección General Académica y Dirección Administrativa el pago del profesor queda retenido. La tarifa aprobada pasa sola a la ficha y a los contratos.")
        +only("ADM,GER,DIR,SUC",row(btn("Aprobar tarifa",None,True))),extra=badge("Reemplaza la calculadora externa","navy")),
      card("Documentos habilitantes", table(["Documento","Estado"],[["Hoja de vida",badge("Recibido","ok")],["Cédula",badge("Recibido","ok")],["Título universitario",badge("Recibido","ok")],["Antecedentes penales",badge("Pendiente","warn")],["RUC",badge("Pendiente","warn")],["Resultado del MOCK",badge("Pendiente","warn")],["Pay scale firmado",badge("Después de la aprobación","neutral")]],wide=0))),
  '<script src="assets/tarifa.js"></script>',
@@ -4829,10 +4873,10 @@ _hex_ap=(filters(search("Buscar","Colaborador o motivo…"),sel("Estado",["Todos
 _hex_qr=two(card("Código QR de la sede",'<div class="qrbox">'+qr_svg(11)+'<div class="qr-side"><b>Un código por sede</b><p>Está impreso en la cartelera del personal. Al escanearlo se abre este formulario con el nombre y el horario habitual del colaborador ya cargados.</p></div></div>'
    +kv(("Quién registra","el propio colaborador, el mismo día o hasta 48 horas después"),("Quién aprueba","Administración, comparando con el horario habitual y con quién autorizó"),("Ambato","deja el reporte en papel y PDF: registra igual que Quito y Valle"),("Reemplaza","el formulario externo y el conteo a mano de Contabilidad"))),
   form(title="Registrar horas extras",fields=[("Colaborador","Lorena Paz · Secretaría académica · Quito","text",None,True),("Horario habitual (automático)","Lu–Vi 08:00–17:00"),("Fecha","2026-10-24","date",None,True),("Desde","08:00","time",None,True),("Hasta","12:00","time",None,True),
-     ("Quién autorizó","Coord. Académica","select",["Coord. Académica","Administración","Dirección Comercial","Gerencia"],True),("Motivo","Jornada de exámenes","textarea",None,True,"Obligatorio: Administración lo revisa al aprobar")],cols=2)
+     ("Quién autorizó","Coord. Académica","select",["Coord. Académica","Administración","Dirección Comercial","Gerencia"],True),("Día y duración (calculado)","Sábado · 4 h 00 min"),("Motivo","Jornada de exámenes","textarea",None,True,"Obligatorio: Administración lo revisa al aprobar")],cols=2)
    +row(btn("Registrar horas extras",None,True)))
-_hex_rep=(kpis([("Horas aprobadas en octubre","11","4 colaboradores"),("Mes anterior","7","+4 horas"),("Suplementarias","3","entre semana, después de la jornada"),("Extraordinarias","8","sábados, domingos y feriados")])
- +card("Reporte para Contabilidad · octubre 2026",table(["Colaborador","Sede","Suplementarias","Extraordinarias","Total horas","Mes anterior","Motivos"],[
+_hex_rep=(kpis([("Horas aprobadas en octubre","11","4 colaboradores"),("Mes anterior","7","+4 horas"),("Con recargo del 50 %","3","entre semana, después de la jornada"),("Con recargo del 100 %","8","sábados, domingos y feriados")])
+ +card("Reporte para Contabilidad · octubre 2026",table(["Colaborador","Sede","Recargo 50 %","Recargo 100 %","Total horas","Mes anterior","Motivos"],[
    [c2("Lorena Paz","Secretaría académica"),"Quito","1","0","1","3","Entrega de certificados"],
    [c2("Daniela Ríos","Asesora comercial"),"Valle","3","0","3","2","Feria en centro comercial"],
    [c2("Fernando Lema","Mantenimiento"),"Ambato","0","5","5","2","Adecuación de aulas"],
@@ -4848,7 +4892,7 @@ _hex_col=(filters(search("Buscar","Nombre o cargo…"),sel("Estado",["Todos","Ac
    [c2("Fernando Lema","cumpleaños 21 jul"),"Ambato","Mantenimiento","2020-03-02","Lu–Sá 07:00–15:00",badge("Activo","ok")],
    [c2("Sara Quishpe","cumpleaños 5 may"),"Ambato","Recepción","2025-01-13","Lu–Vi 08:00–17:00",badge("Activo","ok")],
    [c2("Renata Viteri","salió en ago 2026"),"Quito","Asesora comercial","2022-05-09","—",badge("Ex colaborador","neutral")]],sede=1,hide=(1,),wide=0,tid="colab")
- +kv(("Ficha","datos personales, cargo, sede, horario, documentos y fecha de ingreso y salida, como la ficha del estudiante"),("Para qué se exporta","eventos, desayunos y comunicados: cuántas personas participan por sede"),("Se conecta con","horas extras, reclutamiento administrativo y usuarios de la plataforma")))
+ +kv(("Ficha","datos personales, cargo y sede, contacto de emergencia, horario habitual, documentos y fecha de ingreso y salida"),("Para qué se exporta","eventos, desayunos y comunicados: cuántas personas participan por sede"),("Se conecta con","horas extras, reclutamiento administrativo y usuarios de la plataforma")))
 page("HorasExtras.html","Personal y horas extras",shell("Personal y horas extras","Personal y horas extras",
  '<p class="chips">'+_PROP+'</p>',
  kpis([("Registros del mes",agg("count","hex"),"octubre 2026"),("Por aprobar",agg("count:Estado=Por aprobar","hex"),"esperan a Administración",{"fset":"Estado=Por aprobar"}),("Horas registradas",agg("sum:Horas","hex","int"),"según filtros"),("Rechazadas",agg("count:Estado=Rechazada","hex"),"sin motivo o sin autorización",{"fset":"Estado=Rechazada"})]),
@@ -4900,17 +4944,21 @@ page("NuevoCandidato.html","Nuevo candidato",shell("Nuevo candidato","Contrataci
  subtitle="La contratación empieza con la ficha: ningún candidato queda sin registro"),"Nuevo candidato")
 
 # --- Precios y márgenes ---
-_LIB=[("Empower A1 Starter SB with digital pack","1132 · ISBN 9781108961691","Adults",31.90,44.00),("Empower B1+ Intermediate Combo B (digital pack)","1141 · ISBN 9781108961523","Adults",30.80,40.00),("Four Corners 2ED L4 ESB with DP","1271 · ISBN 9781009293891","Adults",28.50,39.50),
-      ("Prepare 3 SB with eBook 2E","1115 · ISBN 9781009029780","Teens",27.90,38.00),("Prepare 3 WB with Digital Pack 2E","1116 · ISBN 9781009030502","Teens",17.60,22.00),("Super Minds 2Ed Level 3 SB with eBook","1292 · ISBN 9781108812276","Kids",29.20,40.00),("Super Minds 2Ed Level 3 WB with Digital Pack","1293 · ISBN 9781108909303","Kids",18.90,24.00)]
+# PVP públicos; los costos del proveedor son de ejemplo (no se publican los reales).
+_LIB=[("Empower A1 SB with digital pack 2nd Ed","61691 · ISBN 9781108961691","Adults",62.00,83.00),("Empower Digital Pack with eBook 2nd Ed","61523 · ISBN 9781108961523","Adults",49.60,68.00),("Complete Advanced SB with digital pack 3rd Ed","93891 · ISBN 9781009293891","Adults",62.50,83.00),
+      ("Prepare 5 SB with eBook 2E","29780 · ISBN 9781009029780","Teens",34.70,47.50),("Prepare 5 WB with Digital Pack 2E","30502 · ISBN 9781009030502","Teens",20.10,27.50),("Super Minds 2Ed Level 3 SB with eBook","12276 · ISBN 9781108812276","Kids",31.40,41.00),("Super Minds 2Ed Level 3 WB with Digital Pack","09303 · ISBN 9781108909303","Kids",20.60,27.00),
+      ("Pippa and Pop 2 Pupil's Book with Digital Pack","78401 · ISBN 9781108978401","Eaglets",25.30,34.00),("Pippa and Pop 2 Activity Book","78425 · ISBN 9781108978425","Eaglets",17.30,23.75)]
 def _mlib(n,cod,prog,costo,precio):
-    m=(precio-costo)/precio*100; need=costo/0.73
-    return [c2(n,"Cód. "+cod),prog,f"${costo:,.2f}",f"${precio:,.2f}",f"{m:.1f}%",badge("Cumple","ok") if m>=27 else badge("Bajo el objetivo","bad"),"—" if m>=27 else f"${need:,.2f}"]
+    import math
+    m=(precio-costo)/precio*100; need=math.ceil(costo/0.73*4)/4
+    ok=m>=26.95
+    return [c2(n,"Cód. "+cod),prog,f"${costo:,.2f}",f"${precio:,.2f}",f"{m:.1f}%","—" if ok else f"${need:,.2f}","—" if ok else f"${need-precio:,.2f}",badge("Cumple","ok") if ok else badge("Bajo el objetivo","bad")]
 _pm_lib=(kpis([("Libros en el catálogo",agg("count","mlib"),"con costo cargado"),("Bajo el objetivo",agg("count:Estado=Bajo el objetivo","mlib"),"margen menor al 27 %",{"fset":"Estado=Bajo el objetivo"}),("Margen promedio",agg("avg:Margen","mlib","pct"),"objetivo: 27 %")])
- +filters(search("Buscar","Título, código o ISBN…"),sel("Programa",["Todos","Adults","Teens","Kids"]),sel("Estado",["Todos","Cumple","Bajo el objetivo"]),actions=btn("Exportar"))
- +table(["Libro","Programa","Costo","Precio de venta","Margen","Estado","Precio para llegar al 27 %"],[_mlib(*l) for l in _LIB],hide=(1,),wide=0,tid="mlib")
- +kv(("Costo","lo carga Contabilidad con cada factura del proveedor; ya no se cruza en Excel"),("Objetivo","27 % de margen en todos los libros"),("Alerta","al recibir un pedido con costo nuevo, se avisa si algún libro queda bajo el objetivo")))
-_REN=[("Adults B1 Virtual","0001-2026-0767 · virtual · 36 h","Quito",12,250,7.00,36,0.05),("Adults A2","0001-2026-0620 · presencial · 60 h","Valle",9,270,7.00,60,0.12),("Kids 2 Tarde","0001-2026-0655 · presencial · 48 h","Valle",5,240,6.50,48,0.12),
-      ("Teens A2","0001-2026-0701 · presencial · 48 h","Ambato",3,210,6.50,48,0.12),("Adults A1 Sábados","0001-2026-0430 · presencial · 60 h","Quito",14,270,7.00,60,0.12),("Business B2","0001-2026-0822 · presencial · 44 h","Valle",2,270,7.50,44,0.12)]
+ +filters(search("Buscar","Título, código o ISBN…"),sel("Programa",["Todos","Adults","Teens","Kids","Eaglets"]),sel("Estado",["Todos","Cumple","Bajo el objetivo"]),actions=btn("Exportar"))
+ +table(["Libro","Programa","Costo del proveedor","Precio de venta","Margen","Nuevo precio","Incremento","Estado"],[_mlib(*l) for l in _LIB],hide=(1,),wide=0,tid="mlib")
+ +kv(("Costo","lo carga Contabilidad con cada factura del proveedor; ya no se cruza en Excel"),("Margen","(precio de venta − costo del proveedor) ÷ precio de venta"),("Objetivo","27 % en todos los libros; el nuevo precio se redondea a 25 centavos"),("Precio de venta actual","el del catálogo de la plataforma: ya no se busca por ISBN en otro archivo"),("Alerta","al recibir un pedido con costo nuevo, se avisa si algún libro queda bajo el objetivo")))
+_REN=[("Adults B1 Virtual","0001-2026-0767 · virtual · 46 h","Quito",12,205,7.00,46,0.05),("Adults A2","0001-2026-0620 · presencial · 60 h","Valle",9,262,7.00,60,0.12),("Kids 2 Tarde","0001-2026-0655 · presencial · 80 h","Valle",5,405,6.50,80,0.12),
+      ("Teens A2","0001-2026-0701 · presencial · 54 h","Ambato",2,193,4.50,54,0.12),("Adults A1 Sábados","0001-2026-0430 · presencial · 60 h","Quito",14,272,7.00,60,0.12),("Listening & Speaking B2","0001-2026-0822 · presencial · 46 h","Valle",2,213,7.50,46,0.12)]
 def _rent(n,d,sede,est,precio,tar,horas,gf):
     import math
     ing=est*precio; prof=horas*tar; fijos=ing*gf; ut=ing-prof-fijos; m=ut/ing*100; pe=math.ceil(prof/(precio*(1-gf)))
@@ -4923,55 +4971,69 @@ def _pnum(lbl,key,val,hint="",step="1"):
     return f'<label class="field" style="width:180px">{lbl}<input type="number" class="ctl" data-c="{key}" value="{val}" step="{step}" min="0"><span class="field-hint">{hint}</span></label>'
 _pm_sim=('<div data-pre>'+card("Datos del curso u oferta",'<div class="filters sim-params">'
    +'<label class="field" style="width:180px">Modalidad<select class="ctl" data-c="gf"><option value="12">Presencial</option><option value="5">Virtual</option><option value="8">En la empresa</option></select><span class="field-hint">define los gastos fijos</span></label>'
-   +_pnum("Horas del curso","horas",60,"regular: 60")+_pnum("Tarifa del profesor ($/h)","tarifa","8.00","de su contrato","0.25")+_pnum("Estudiantes","est",4,"que pagan")
-   +_pnum("Precio por estudiante ($)","precio",290,"curso completo","5")+_pnum("Costo del libro ($)","clibro","30.80","de Contabilidad","0.10")+_pnum("Precio del libro ($)","plibro","40.00","de venta","0.50")+_pnum("Margen objetivo (%)","meta",50,"lo fija Gerencia")
+   +'<label class="field" style="width:180px">Programa<select class="ctl" data-c="prog"><option value="60,52,46" selected>Adultos presencial</option><option value="46,38,34">Adultos virtual</option><option value="54,54,54">Teens</option><option value="80,70,60">Kids y Eaglets</option></select><span class="field-hint">define la política de horas</span></label>'
+   +_pnum("Horas del curso","horas",60,"según la política")+_pnum("Tarifa del profesor ($/h)","tarifa","7.00","de su contrato","0.25")+_pnum("Estudiantes","est",4,"que pagan")
+   +_pnum("Precio por módulo ($)","precio",262,"por estudiante","1")+_pnum("Costo del libro ($)","clibro","31.00","de Contabilidad","0.10")+_pnum("Precio del libro ($)","plibro","42.50","material del módulo","0.25")+_pnum("Margen objetivo (%)","meta",50,"lo fija Gerencia")
    +'</div>'+row('<button type="button" class="btn btn-ghost" data-pre-reset>Restablecer</button>'),extra=_REQ3)
  +kpis([("Ingreso total",'<span data-o="ing">—</span>',"curso y libros"),("Utilidad",'<span data-o="ut">—</span>','<span data-o="utd">—</span>'),("Margen",'<span data-o="mar">—</span>','<span data-o="mard">—</span>'),("Punto de equilibrio",'<span data-o="pe">—</span>',"estudiantes para no perder"),("Precio por hora",'<span data-o="ph">—</span>',"por estudiante")])
  +two(card("Desglose",table(["Concepto","Valor"],[["Ingreso por cursos",'<span data-o="icur">—</span>'],["Ingreso por libros",'<span data-o="ilib">—</span>'],["Costo del profesor",'<span data-o="cprof">—</span>'],["Costo de los libros",'<span data-o="clib">—</span>'],["Gastos fijos de la modalidad",'<span data-o="fij">—</span>'],["Utilidad",'<span data-o="ut2">—</span>']],wide=0)),
    card("Qué recomienda",kv(("Precio para el margen objetivo",'<span data-o="psug">—</span>'),("Margen del libro",'<span data-o="mlib">—</span>'),("Horas según la política de apertura",'<span data-o="pol">—</span>'),("Resultado",'<span data-o="res" class="badge badge-neutral">—</span>'))
      +info_line("Sirve para cursos regulares y para ofertas corporativas a la medida. No guarda nada: la cotización se envía a aprobación desde Empresas.")+row(btn("Enviar cotización a aprobación",None,True))))
  +'<script src="assets/precios.js"></script></div>')
-_pm_ape=two(card("Horas del curso según los estudiantes que pagan",table(["Estudiantes","Horas del curso","Qué pasa"],[
-   ["4 o más","60","Curso regular completo"],["3","52","Sílabo reducido: 8 horas menos"],["2","44","Excepción: lo aprueba Gerencia"],["1","—","No abre como grupo: se ofrece one to one"]],wide=2)
-   +kv(("Por qué","con menos estudiantes se reducen las horas para cubrir el costo del profesor"),("Dónde se aplica","al abrir el curso: la plataforma propone las horas según los matriculados"),("Valores",badge("Por validar","warn")))),
+_pm_ape=two(card("Horas del curso según los estudiantes que pagan",table(["Programa","4 o más","3 estudiantes","2 estudiantes"],[
+   [c2("Adultos presencial","regular"),"60 h","52 h","46 h"],
+   [c2("Adultos virtual","regular"),"46 h","38 h","34 h"],
+   [c2("Adultos New Edge","sílabo con horas asíncronas"),"56 h + 12 asíncronas","52 h + 12 asíncronas","—"],
+   [c2("Teens virtual","Shining Lights"),"54 h","44 h + 14 asíncronas","44 h + 14 asíncronas"],
+   [c2("Kids","presencial o virtual"),"80 h","70 h","60 h"],
+   [c2("Eaglets","preescolar"),"80 h","70 h","60 h"]],wide=0)
+   +kv(("Por qué","con menos estudiantes se dictan menos horas para cubrir el costo del profesor; el precio no cambia"),("Dónde se aplica","al abrir el curso: la plataforma propone las horas según los matriculados y el contrato del profesor sale con esas horas"),("Un estudiante","no abre como grupo: se ofrece one to one, con sus propias horas por módulo"),("New Edge y Teens presencial",badge("Por validar","warn")))),
   card("Autorización para abrir con menos",flow([("Comercial pide abrir con 2 o 3 estudiantes","desde el curso por abrir"),("La plataforma muestra el punto de equilibrio","con la tarifa del profesor y los gastos fijos"),("Gerencia aprueba o pide subir el precio","en la bandeja de Aprobaciones"),("El curso abre con las horas aprobadas","y el contrato del profesor sale con esas horas")],horizontal=False)+row(btn("Ver aprobaciones","Aprobaciones.html"))))
+def _ptab(prog,det,mod,lista,hor,precio,horas,insc,mat,o2o,o2oh):
+    return [c2(prog,det),mod,lista,hor,f"${precio:,.2f}",f"{horas} h",f"${precio/horas:,.2f}",f"${precio+mat+insc:,.2f}",f"${precio*2+mat+insc:,.2f}",c2(f"${o2o*o2oh:,.2f}",f"{o2oh} h × ${o2o:,.2f}")]
+_PTAB=[("Adults · A1 a B2","módulos 1 a 10 · Empower","Presencial","Quito y Valle","Lunes a jueves",262,60,35,85,16.5,46),
+ ("Adults · A1 a B2","módulos 1 a 10 · Empower","Presencial","Quito y Valle","Sábado",272,60,35,85,16.5,46),
+ ("Adults · Preparación B2","módulos 11 y 12 · Complete First","Presencial","Quito y Valle","Lunes a jueves",325,70,35,108,18.5,60),
+ ("Adults · Preparación C1","módulos 13 y 14 · Complete Advanced","Presencial","Quito y Valle","Lunes a sábado",360,70,35,127,18.5,60),
+ ("Adults · A1 a B2","módulos 1 a 10","Virtual","Quito y Valle","Lunes a sábado",205,46,15,64,15,30),
+ ("Teens · A1 a B1+","módulos 1 a 10 · Prepare","Presencial","Quito y Valle","Lunes a jueves",239,54,35,75,16.5,40),
+ ("Teens · A1 a B1+","módulos 1 a 10 · Prepare","Presencial","Quito y Valle","Sábado",247,54,35,75,16.5,40),
+ ("Teens · A1 a B1+","módulos 1 a 10","Virtual","Quito y Valle","Lunes a jueves",218,54,35,75,15,44),
+ ("Kids","módulos 1 a 7 · Super Minds","Presencial","Quito y Valle","Lunes a sábado",405,80,35,71.25,16.5,60),
+ ("Eaglets","Eaglets 1 a 3 · Pippa and Pop","Presencial","Quito y Valle","Martes y jueves o sábado",422,80,35,58.25,16.5,60),
+ ("Adults · A1 a B2","módulos 1 a 10 · Empower","Presencial","Ambato","Lunes a jueves",193,60,35,85,14,46),
+ ("Adults · A1 a B2","módulos 1 a 10 · Empower","Presencial","Ambato","Sábado",215,60,35,85,14,46)]
 _pm_tab=(filters(search("Buscar","Programa o nivel…"),sel("Modalidad",["Todas","Presencial","Virtual"]),sel("Sede",["Todas","Quito y Valle","Ambato"],col="Lista"),actions=btn("Exportar"))
- +table(["Programa","Modalidad","Lista","Horas","Inscripción","Módulo","Nivel","Precio por hora"],[
-   [c2("English for Adults","Lu-Ju · 2 módulos por nivel"),"Presencial","Quito y Valle","36","$40.00","$270.00","$540.00","$15.00"],
-   [c2("English for Adults","Lu-Ju · 2 módulos por nivel"),"Virtual","Quito y Valle","36","$40.00","$250.00","$500.00","$13.89"],
-   [c2("English for Adults","Sábados intensivo"),"Presencial","Quito y Valle","36","$40.00","$270.00","$540.00","$15.00"],
-   [c2("English for Teens","Lu-Mi o Ma-Ju"),"Presencial","Quito y Valle","48","$40.00","$240.00","$480.00","$10.00"],
-   [c2("English for Kids","Ma-Ju"),"Presencial","Quito y Valle","48","$40.00","$240.00","$480.00","$10.00"],
-   [c2("English for Adults","Lu-Ju · 2 módulos por nivel"),"Presencial","Ambato","36","$30.00","$220.00","$440.00","$12.22"],
-   [c2("English for Teens","Lu-Mi o Ma-Ju"),"Presencial","Ambato","48","$30.00","$210.00","$420.00","$8.75"]],hide=(2,),wide=0,tid="precios")
- +kv(("Una sola tabla","la misma que usa la matrícula; reemplaza las tablas de Excel de cada área"),("Precio por hora","nivel ÷ horas: el indicador que se revisa al fijar precios"),("Quién la edita","Administración y Gerencia; cada cambio queda en el audit log")))
+ +table(["Programa","Modalidad","Lista","Horario","Módulo","Horas","Precio por hora","Módulo con material","Nivel con material","One to one"],[_ptab(*r) for r in _PTAB],hide=(1,2),wide=0,tid="precios")
+ +kv(("Una sola tabla","la misma que usa la matrícula; reemplaza las tablas de Excel de cada área"),("Precio por hora","precio del módulo ÷ horas sincrónicas: el indicador que se revisa al fijar precios"),("Con material","módulo + inscripción ($35; $15 en adultos virtual) + material, que se cobra una vez por nivel (dos módulos)"),("One to one","tarifa por hora × horas del módulo, menos horas que el grupal"),("Incremento anual","se propone por porcentaje (4 %; 3 % en Kids y Eaglets) y Administración redondea el precio antes de publicarlo"),("One to one en Ambato",badge("Por validar","warn")),("Quién la edita","Administración y Gerencia; cada cambio queda en el audit log")))
 page("PreciosMargenes.html","Precios y márgenes",shell("Precios, costos y márgenes","Precios y márgenes",
  tabs(["Margen de libros","Rentabilidad por curso","Simulador de precio","Apertura de cursos","Tabla de precios"],"Margen de libros",panels={"Margen de libros":_pm_lib,"Rentabilidad por curso":_pm_ren,"Simulador de precio":_pm_sim,"Apertura de cursos":_pm_ape,"Tabla de precios":_pm_tab}),
  subtitle="Cuánto cuesta y cuánto deja cada libro y cada curso, con el punto de equilibrio y un simulador para cotizar"),"Precios y márgenes")
 
 # --- Indexados entre sedes (cuentas cruzadas) ---
 _PCT_ADM=20
-def _idx(est,origen,curso,det,dicta,prof,tar,horas,ncur,cobrado):
+def _idx(est,origen,curso,det,dicta,prof,tar,horas,ncur,cobrado,cruz=True):
     pro=horas*tar/ncur; adm=cobrado*_PCT_ADM/100
-    return [c2(est,"vendió "+origen),c2(curso,det),dicta,c2(prof,f"${tar:,.2f}/h · {horas} h"),f"1 de {ncur}",f"${pro:,.2f}",f"${cobrado:,.2f}",f"${pro+adm:,.2f}"]
-_IDX_A=[("Valeria Gómez","Cuenca","Adults B1 Virtual","0001-2026-0767 · módulo 7","Quito","P. Gómez",7.00,36,12,250),("Ricardo Peña","Cuenca","Teens A2 Virtual","0001-2026-0772 · módulo 3","Valle","L. Vega",6.50,48,6,240),
-        ("Noemí Salas","Cuenca","Adults B2 Intensivo","0001-2026-0799 · módulo 11","Quito","S. Jiménez",6.25,70,5,270),("Andrea Luna","Cuenca","Adults A2 Virtual","0001-2026-0781 · módulo 4","Ambato","C. Valverde",7.00,36,8,220)]
-_IDX_B=[("Martín Rosero","Quito","Adults B1 Virtual","0003-2026-0112 · módulo 8","Cuenca","T. Tinoco",6.50,36,9,250),("Camila Bravo","Valle","Kids 2 Virtual","0003-2026-0120 · módulo 2","Cuenca","T. Tinoco",6.50,48,7,240)]
-_idx_cols=["Estudiante","Curso","Sede que dicta","Profesor","Proporción","Parte del profesor","Cobró la sede que vendió","A cobrar"]
-def _idx_tot(L): return sum(h*t/n+c*_PCT_ADM/100 for _,_,_,_,_,_,t,h,n,c in L)
+    return [c2(est,"vendió "+origen),c2(curso,det),dicta,c2(prof,f"${tar:,.2f}/h · {horas} h"),f"1 de {ncur}",f"${pro:,.2f}",c2(f"${cobrado:,.2f}",f"{_PCT_ADM} % = ${adm:,.2f}"),f"${pro+adm:,.2f}",badge("Cruzado","ok") if cruz else badge("Por cruzar","warn")]
+_IDX_A=[("Valeria Gómez","Cuenca","Adults B1 Virtual","0001-2026-0767 · módulo 7","Quito","P. Gómez",6.50,48,11,185.25),("Ricardo Peña","Cuenca","Teens A2 Virtual","0001-2026-0772 · módulo 3","Valle","L. Vega",6.75,54,5,203.00),
+        ("Noemí Salas","Cuenca","Adults C1 Virtual","0001-2026-0799 · módulo 13","Quito","S. Jiménez",5.60,70,5,270.00),("Andrea Luna","Cuenca","Adults A2 Virtual","0001-2026-0781 · módulo 4","Ambato","C. Valverde",4.50,48,8,195.00),
+        ("Esteban Mora","Cuenca","Adults A2 Virtual","0001-2026-0781 · módulo 4","Ambato","C. Valverde",4.50,48,8,146.25,False)]
+_IDX_B=[("Martín Rosero","Quito","Adults B1 Virtual","0003-2026-0112 · módulo 8","Cuenca","T. Tinoco",5.50,48,11,156.00),("Camila Bravo","Valle","Adults A2 Virtual","0003-2026-0120 · módulo 2","Cuenca","T. Tinoco",6.50,56,4,230.00),("Paúl Andrade","Ambato","Adults B1 Virtual","0003-2026-0112 · módulo 8","Cuenca","T. Tinoco",5.50,48,11,175.50,False)]
+_idx_cols=["Estudiante","Curso","Sede que dicta","Profesor","Proporción","Parte del profesor","Cobró la sede que vendió","A cobrar","Cruce"]
+def _idx_tot(L): return sum(r[7]*r[6]/r[8]+r[9]*_PCT_ADM/100 for r in L)
 _ia=_idx_tot(_IDX_A); _ib=_idx_tot(_IDX_B)
 page("IndexadosSedes.html","Indexados entre sedes",shell("Indexados entre sedes","Indexados entre sedes",
- kpis([("Indexados del semestre",str(len(_IDX_A)+len(_IDX_B)),"julio a diciembre 2026"),("Nosotros cobramos a Cuenca",f"${_ia:,.2f}",f"{len(_IDX_A)} estudiantes en cursos de Quito, Valle y Ambato"),("Cuenca nos cobra",f"${_ib:,.2f}",f"{len(_IDX_B)} estudiantes en cursos de Cuenca"),("Saldo a nuestro favor",f"${_ia-_ib:,.2f}","se liquida al cierre del semestre")]),
+ kpis([("Indexados del corte",str(len(_IDX_A)+len(_IDX_B)),"julio a diciembre 2026 · 2 por cruzar"),("Nosotros cobramos a Cuenca",f"${_ia:,.2f}",f"{len(_IDX_A)} estudiantes en cursos de Quito, Valle y Ambato"),("Cuenca nos cobra",f"${_ib:,.2f}",f"{len(_IDX_B)} estudiantes en cursos de Cuenca"),("Saldo a nuestro favor",f"${_ia-_ib:,.2f}","se liquida al cierre del semestre")]),
  tabs(["Nosotros dictamos","Cuenca dicta","Liquidación","Fórmula"],"Nosotros dictamos",panels={
-  "Nosotros dictamos":filters(search("Buscar","Estudiante o curso…"),sel("Sede que dicta",["Todas","Quito","Valle","Ambato"]),sel("Semestre",["Jul–dic 2026","Ene–jun 2026"],col=False),actions=btn("Exportar"))
+  "Nosotros dictamos":filters(search("Buscar","Estudiante o curso…"),sel("Sede que dicta",["Todas","Quito","Valle","Ambato"]),sel("Cruce",["Todos","Cruzado","Por cruzar"]),sel("Corte",["Jul–dic 2026","Ene–jun 2026"],col=False),actions=btn("Exportar"))
     +table(_idx_cols,[_idx(*r) for r in _IDX_A],wide=1,tid="idxa"),
   "Cuenca dicta":filters(search("Buscar","Estudiante o curso…"),actions=btn("Exportar"))+table(_idx_cols,[_idx(*r) for r in _IDX_B],wide=1,tid="idxb"),
   "Liquidación":two(card("Liquidación · julio a diciembre 2026",kv(("Nosotros cobramos a Cuenca",f"${_ia:,.2f}"),("Cuenca nos cobra",f"${_ib:,.2f}"),("Saldo a nuestro favor",f"<b>${_ia-_ib:,.2f}</b>"),("Estado",badge("Borrador · por revisar con Cuenca","warn")),("Última liquidación","junio 2026"))
        +row(btn("Enviar liquidación de indexados a Cuenca",None,True),btn("Exportar Excel"))),
      card("Cómo se cierra",flow([("La plataforma arma las dos tablas","con los indexados activos del semestre"),("Cada sede revisa la suya","Cuenca confirma sus tarifas y lo que cobró"),("Se calcula el saldo","la diferencia entre lo que cobramos y lo que nos cobran"),("Contabilidad factura el saldo","en Dora")],horizontal=False))),
-  "Fórmula":two(card("Cómo se calcula cada fila",table(["Paso","Dato","De dónde sale"],[["1","Horas del curso y tarifa del profesor","Curso y contrato del profesor"],["2","Estudiantes del curso e indexados","Matrículas del curso"],["3","Parte del profesor","Horas × tarifa ÷ estudiantes del curso"],["4","Lo que cobró la sede que vendió","Factura del estudiante, solo el curso, con descuentos"],["5","A cobrar","Parte del profesor + porcentaje de administración sobre lo cobrado"]],wide=2)
-       +kv(("Porcentaje de administración",f"{_PCT_ADM} % "+badge("Por validar","warn")),("Materiales","no entran: solo se considera el curso"))),
-     card("Qué deja de hacerse a mano",kv(("Antes","descargar el reporte, abrir cada curso, cada profesor y cada factura, y armar dos tablas en Excel: dos días de trabajo"),("Ahora","las dos tablas se arman solas con los datos que ya están en la plataforma"),("Cuenca","carga sus cursos y tarifas en la plataforma; mientras no migre, envía su tabla y se importa"),("Indexados dentro de Quito, Valle y Ambato","no generan cobro entre sedes: son la misma empresa"))+row(btn("Importar tabla de Cuenca","ImportExport.html"))))}),
+  "Fórmula":two(card("Cómo se calcula cada fila",table(["Paso","Dato","De dónde sale"],[["1","Horas del curso y tarifa del profesor","Curso y contrato del profesor"],["2","Estudiantes del curso e indexados","Matrículas del curso"],["3","Parte del profesor","Tarifa por hora × horas del curso ÷ estudiantes del curso"],["4","Lo que cobró la sede que vendió","Matrícula de origen: solo el curso, con descuentos; sin inscripción ni material"],["5","Comisión","20 % de lo que cobró la sede que vendió"],["6","A cobrar","Parte del profesor + comisión"]],wide=2)
+       +kv(("Comisión",f"{_PCT_ADM} % · parámetro editable por Gerencia"),("Ejemplo","$6.50 × 48 h ÷ 11 estudiantes = $28.36; más 20 % de $185.25 = $37.05; a cobrar $65.41"),("Subtotales","por sede que dicta y total por dirección; la liquidación es la diferencia"),("Materiales e inscripción","no entran: solo se considera el curso"))),
+     card("Qué deja de hacerse a mano",kv(("Antes","exportar los indexados de cada sede, abrir cada curso, cada profesor y cada matrícula de origen, y armar dos tablas en Excel: dos días de trabajo"),("Matrícula espejo","hoy el indexado se vuelve a matricular en la sede que dicta con 100 % de descuento y un profesor genérico; en la plataforma es una sola matrícula con sede que vendió y sede que dicta"),("Por cruzar","un indexado queda por cruzar hasta que tiene curso, profesor y valor cobrado; los incompletos se ven primero"),("Ahora","las dos tablas se arman solas con los datos que ya están en la plataforma"),("Cuenca","carga sus cursos y tarifas en la plataforma; mientras no migre, envía su tabla y se importa"),("Indexados dentro de Quito, Valle y Ambato","no generan cobro entre sedes: son la misma empresa"))+row(btn("Importar tabla de Cuenca","ImportExport.html"))))}),
  subtitle="Lo que una sede le cobra a otra por los estudiantes que estudian en sus cursos, calculado con los datos de la plataforma"),"Indexados entre sedes")
 
 # --- Presupuestos y compromisos ---
@@ -4983,23 +5045,39 @@ def _pres(r,a,p,e):
 _pr_tab=(kpis([("Rubros",agg("count","pres"),"presupuesto 2026"),("Excedidos",agg("count:Estado=Excedido","pres"),"pasaron el tope",{"fset":"Estado=Excedido"}),("Cerca del tope",agg("count:Estado=Cerca del tope","pres"),"90 % o más",{"fset":"Estado=Cerca del tope"})])
  +filters(search("Buscar","Rubro…"),sel("Área",["Todas","Marketing","Comercial","Eventos","Académico","Administración"]),sel("Estado",["Todos","Dentro del tope","Cerca del tope","Excedido"]),actions=btn("Nuevo rubro de presupuesto")+btn("Exportar"))
  +table(["Rubro","Área","Presupuesto","Ejecutado","Disponible","Uso","Estado"],[_pres(*r) for r in _PRE],wide=0,tid="pres")
- +kv(("Presupuesto","lo aprueba Gerencia una vez al año, con el histórico"),("Ejecutado","se lee de los centros de costo de Dora "+badge("Por validar","warn")),("Un solo formato","todas las áreas piden y reportan igual; reemplaza las matrices de Excel de cada una")))
-_pr_sol=table(["Solicitud","Área","Monto","Disponible del rubro","Estado","Acción"],[
-   [c2("Fiestas de Quito · chiva y música","pidió Administración · 28 nov"),"Eventos","$420","$119",badge("Excede el disponible","bad"),_apr("Aprobar presupuesto","Rechazar presupuesto")],
-   [c2("Summer Camp · 25 estudiantes","pidió Coord. Académica Valle · 20 nov"),"Académico","$1,081","-$420",badge("Excede el disponible","bad"),_apr("Aprobar presupuesto","Rechazar presupuesto")],
-   [c2("Feria universitaria · stand","pidió Dirección Comercial · 1 dic"),"Comercial","$650","$1,620",badge("Por aprobar","warn"),_apr("Aprobar presupuesto","Rechazar presupuesto")],
-   [c2("Día de la Mujer · detalles","pidió Administración · 15 nov"),"Eventos","$180","$300",badge("Aprobada","ok"),"—"]],wide=0)
-_pr_com=(filters(search("Buscar","Compromiso o responsable…"),sel("Estado",["Todos","Pendiente","Vencido","Cumplido"]),actions=btn("Nuevo compromiso",None,True))
+ +kv(("Presupuesto","lo aprueba Gerencia una vez al año, con el histórico"),("Ejecutado","se lee de los centros de costo de Dora "+badge("Por validar","warn")),("Un solo formato","todas las áreas piden y reportan igual; reemplaza las matrices de Excel de cada una"),("Indicador de ejecución","gasto real ejecutado ÷ presupuesto aprobado × 100, por rubro, área y sede"),("Registro de gastos","cada gasto se registra una vez, con su rubro y su mes; el ejecutado y el semáforo se arman solos"),("Sobre-ejecución","un rubro puede pasar del 100 %: queda en rojo y pide aprobación")))
+_pr_sol=(table(["Solicitud","Área","Cuándo","Total","Disponible del rubro","Estado","Acción"],[
+   [c2("Fiestas de Quito · chiva y música","Eventos · pidió Administración · 28 nov"),"Administración",c2("Diciembre","anual · 1 × $420"),"$420","$119",badge("Excede el disponible","bad"),_apr("Aprobar presupuesto","Rechazar presupuesto")],
+   [c2("Summer Camp · insumos, salidas y cierre","Eventos · pidió Coord. Académica Valle · 20 nov"),"Académica",c2("Julio","anual · 35 estudiantes"),"$1,081","-$420",badge("Excede el disponible","bad"),_apr("Aprobar presupuesto","Rechazar presupuesto")],
+   [c2("Feria universitaria · stand","Eventos · pidió Dirección Comercial · 1 dic"),"Comercial",c2("Marzo","anual · 1 × $650"),"$650","$1,620",badge("Por aprobar","warn"),_apr("Aprobar presupuesto","Rechazar presupuesto")],
+   [c2("Cumpleaños de docentes · taza con marca","Material POP · pidió Coord. Académica Quito · 18 nov"),"Académica",c2("Todo el año","mensual · 45 × $5"),"$225","$310",badge("Por aprobar","warn"),_apr("Aprobar presupuesto","Rechazar presupuesto")],
+   [c2("Día de la Mujer · detalles","Eventos · pidió Administración · 15 nov"),"Administración",c2("Marzo","anual · 1 × $180"),"$180","$300",badge("Aprobada","ok"),"—"]],wide=0)
+ +form(title="Nueva solicitud de presupuesto",fields=[("Área","Académica","select",["Académica","Administración","Comercial","Marketing"],True),("Sede","Quito","select",["Todas","Quito","Valle","Ambato","Cuenca"],True),("Periodicidad","Recurrente","select",["Recurrente","Única"],True),("Tipo de actividad","Eventos","select",["Eventos","Materiales","Material POP","Ceremonia","Otros"],True),
+    ("Actividad o requerimiento","Día del maestro","text",None,True),("Mes","Abril","select",["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre","Todo el año"],True),("Frecuencia","Anual","select",["Anual","Trimestral","Mensual"],True),("Cantidad","1","number",None,True),("Monto solicitado ($)","336","number",None,True),("Total (calculado)","$336.00"),
+    ("Descripción detallada","Almuerzo y reconocimiento a docentes de la sede","textarea",None,True),("Justificación académica, comercial u operativa","Lineamiento enviado por Dirección General Académica; planificación por sede","textarea",None,True),"Respaldo (archivo)"],cols=2)
+ +row(btn("Enviar solicitud de presupuesto",None,True)))
+_pr_com=(card("Actas de reunión",table(["Acta","Fecha","Tipo","Compromisos","Estado"],[
+   [c2("Reunión recurrente · equipo administrativo de sedes","plantilla: acta de reunión"),"2026-11-24","Operativa","3 · 1 vencido",badge("Publicada","ok")],
+   [c2("Reunión de aperturas · sede Valle","plantilla: acta express"),"2026-11-30","Operativa","2",badge("Documento de trabajo","warn")],
+   [c2("Retiro de estudiantes · noviembre","plantilla: acta de reunión"),"2026-11-27","Seguimiento","4 · 2 vencidos",badge("Publicada","ok")],
+   [c2("Revisión administrativa","plantilla: acta de reunión"),"2026-12-03","Operativa","1",badge("Borrador","neutral")]],wide=0)
+   +kv(("Estructura","objetivo de la reunión, temas tratados y acuerdos; cada acuerdo se convierte en compromiso"),("Plantillas","acta de reunión y acta express")))
+ +filters(search("Buscar","Compromiso o responsable…"),sel("Estado",["Todos","Pendiente","Vencido","Cumplido"]),actions=btn("Nuevo compromiso",None,True))
  +table(["Compromiso","Reunión","Responsable","Vence","Estado"],[
-   [c2("Matricular 10 estudiantes del convenio","acuerdo con la sede"),"Seguimiento de sedes · 24 nov","Administración Valle","2026-12-01",badge("Vencido","bad")],
-   [c2("Elaborar el plan de cobranza","cartera mayor a 60 días"),"Seguimiento de sedes · 24 nov","Coord. Administrativa Ambato","2026-12-10",badge("Pendiente","warn")],
+   [c2("Matricular 10 estudiantes del convenio","acuerdo con la sede"),"Equipo administrativo · 24 nov",c2("Administración Valle","y Dirección Comercial"),"2026-12-01",badge("Vencido","bad")],
+   [c2("Elaborar el plan de cobranza","cartera mayor a 60 días"),"Equipo administrativo · 24 nov","Coord. Administrativa Ambato","2026-12-10",badge("Pendiente","warn")],
    [c2("Enviar tabla de precios y costos","para la maquetación"),"Revisión administrativa · 3 dic","Administración","2026-12-04",badge("Cumplido","ok")],
+   [c2("Llamar a los estudiantes retirados por motivo económico","ofrecer plan de pagos"),"Retiro de estudiantes · 27 nov","Secretaría Quito","2026-12-02",badge("Vencido","bad")],
    [c2("Negociar cobros pendientes","alianza institucional"),"Reunión de alianza · 18 nov","Gerencia","2026-12-15",badge("Pendiente","warn")]],wide=0,tid="comp")
- +kv(("Acta","se sube el acta y cada compromiso queda con responsable y fecha"),("Recordatorios","3 días antes, el día que vence y cada 2 días si está vencido"),("Reemplaza","la herramienta externa de actas")))
-_pr_inf=table(["Informe","Responsable","Entrega","Estado","Acción"],[
-   [c2("Informe anual · Coordinación Académica Quito","plantilla 2026"),"Coord. Académica Quito","2026-12-18",badge("En redacción","warn"),btn("Enviar recordatorio de informe")],
-   [c2("Informe anual · Dirección Comercial","plantilla 2026"),"Dirección Comercial","2026-12-18",badge("Entregado","ok"),btn("Descargar informe en PDF")],
-   [c2("Informe anual · Administración Ambato","plantilla 2026"),"Administración Ambato","2026-12-18",badge("Sin empezar","bad"),btn("Enviar recordatorio de informe")]],wide=0)
+ +kv(("Responsables","uno o varios por compromiso; cada uno ve los suyos en Inicio"),("Recordatorios","3 días antes, el día que vence y cada 2 días si está vencido"),("Reemplaza","la herramienta externa de actas, donde los compromisos vencen sin que nadie se entere")))
+_pr_inf=(filters(search("Buscar","Informe o responsable…"),sel("Proceso",["Todos","Gestión Académica","Gestión Comercial","Gestión Administrativa y Financiera"]),sel("Estado",["Todos","En definición","Generado"]),actions=btn("Exportar"))
+ +table(["Informe","Proceso","Sede","Responsables","Vistos buenos","Estado","Acción"],[
+   [c2("Informe anual académico · Quito","plantilla 2026 · entrega 18 dic"),"Gestión Académica","Quito","Coord. Académica Quito","0 de 1",badge("En definición","warn"),btn("Enviar recordatorio de informe")],
+   [c2("Informe anual académico · Valle","plantilla 2026 · entrega 18 dic"),"Gestión Académica","Valle","Coord. Académica Valle","1 de 1",badge("Generado","ok"),btn("Descargar informe en PDF")],
+   [c2("Informe de gestión comercial","plantilla 2026 · entrega 18 dic"),"Gestión Comercial","Quito","Dirección Comercial","1 de 1",badge("Generado","ok"),btn("Descargar informe en PDF")],
+   [c2("Informe administrativo · Ambato","plantilla 2026 · entrega 18 dic"),"Gestión Administrativa y Financiera","Ambato","Coord. Administrativa Ambato","0 de 1",badge("En definición","warn"),btn("Enviar recordatorio de informe")],
+   [c2("Informe de gestión de Contabilidad","plantilla 2026 · entrega 18 dic"),"Gestión Administrativa y Financiera","Quito","Contabilidad · Dirección Administrativa","1 de 2",badge("En definición","warn"),btn("Enviar recordatorio de informe")]],sede=2,hide=(2,),wide=0,tid="inf")
+ +kv(("Un informe","por área, sede y año, con uno o dos responsables"),("Plantilla","objetivos y resumen ejecutivo, indicadores de gestión, avance de proyectos, plan de mejora (mantener, eliminar, reducir, incrementar), conclusiones y proyección"),("Indicadores","se llenan solos con los datos de la plataforma; el responsable escribe el análisis"),("Cierre","queda generado cuando todos los responsables dan su visto bueno; cada cambio queda en el control de cambios")))
 page("Presupuestos.html","Presupuestos y compromisos",shell("Presupuestos y compromisos","Presupuestos",
  '<p class="chips">'+_PROP+'</p>',
  tabs(["Presupuesto","Solicitudes","Compromisos de reuniones","Informes de fin de año"],"Presupuesto",panels={"Presupuesto":_pr_tab,"Solicitudes":_pr_sol,"Compromisos de reuniones":_pr_com,"Informes de fin de año":_pr_inf},counts={"Solicitudes":3}),
@@ -5691,6 +5769,8 @@ textarea.ctl{padding:10px 12px;resize:vertical;min-height:88px}select.ctl{appear
 .nowrap{white-space:nowrap}
 .vch-in{display:flex;gap:6px;flex-wrap:wrap}.vch-file{cursor:pointer;margin-left:6px}
 /* cierre de caja */
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}.pay-group{border:1px solid var(--line);border-radius:8px;padding:8px 12px 10px;margin:0;min-width:0}.pay-group legend{font-size:var(--t-13);font-weight:600;color:var(--mute);padding:0 6px}
+.pay-item{display:flex;align-items:center;gap:10px;min-height:36px;font-size:var(--t-14);cursor:pointer}.pay-item span:first-of-type{flex:1;min-width:0}.pay-item .mono{color:var(--mute)}.pay-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.sim-params .field{flex:1 1 170px;margin:0}
 .geo-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.geo-top .field{flex:1 1 260px;margin:0}.geo-top .btn{flex:none}.geo-hint{margin:6px 0 0}.geo-dist{margin:12px 0 0}.geo-dist[hidden]{display:none}[data-geo] .cc-res{margin-top:12px}
 @media(max-width:600px){.geo-top .btn,.geo-acc .btn{width:100%}}
 .geo-dist{font-size:var(--t-14);font-weight:600;color:var(--ink)}.geo-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}

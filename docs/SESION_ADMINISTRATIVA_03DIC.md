@@ -2,7 +2,7 @@
 
 Revisión de los procesos de Administración (talento humano, contratación docente, precios, inventario, presupuestos e indexados) con Administración, Coordinación Académica y Orkesta. Resumen sin datos personales: la grabación y la transcripción no se suben al repo.
 
-Fuente: notas y transcripción de la reunión. El video no se pudo revisar desde el entorno de trabajo (ver "Pendientes").
+Fuente: notas, transcripción y video de la reunión (1 h 48 min, revisado cuadro por segundo: 578 pantallas distintas). El video y sus capturas no se suben al repo.
 
 ## Qué se pidió y dónde vive
 
@@ -40,15 +40,41 @@ Se modelaron como propuesta, con su etiqueta: personal y horas extras, presupues
 
 Con etiqueta "Requerimiento · 3 dic · alcance por validar": el simulador de precio.
 
+## Lo que mostró el video (herramientas actuales y cómo quedó en el prototipo)
+
+| Herramienta actual | Qué se vio | Cómo quedó |
+|---|---|---|
+| Calculadora de pay scale (sitio interno de Coordinación) | Tres perfiles (certificado, no certificado, nativo); criterios con valor por hora (título, certificados internacionales, experiencia y horas con Cambridge, rendimiento interno); tarifa base; total = base + bonificaciones; negociable 0, 5 o 10 % menos; tarifa virtual = presencial menos 10 %, mínimo $5; excepción aprobada por Gerencia con motivo; elabora Académico, revisa el administrador de la sede, aprueba Dirección Administrativa. Ambato tiene su propia tabla | `DetalleCandidato.html` → Calculadora de tarifa (pay scale), `assets/tarifa.js`, con la misma estructura y valores de la tabla de certificados de Quito y Valle |
+| Manual de contratación (MP-ACD-CSP-SGC-001) | 14 pasos con ejecutante y aprobador; MOCK solo si no hay certificado o tiene más de 2 años; mínimo B2; sin aprobación final el pago queda retenido | Ya coincidía con `ETAPAS_CONTRATACION`; se agregó el aviso de pago retenido |
+| Checklists de ingreso (hoja de ruta) y de finalización | Tres áreas: Coordinación Académica, Asistencia Académica y Coordinación Administrativa, con firma | `ContratacionProfesores.html` → Hoja de ruta de inducción y Finalización de contrato, con las tareas reales por área |
+| Contrato civil por proyecto | Variables: profesional, plazo, fechas, proyecto e ID, horas; anexo de responsabilidades New Edge | `ContratosDocente.html` (sin cambios) |
+| Hoja de horas extras (formulario) | Fecha, inicio, fin, quién autoriza, actividad, horario habitual, día y duración calculados, visto bueno manual; en el presupuesto se separan con recargo del 50 % y del 100 % | `HorasExtras.html`: día y duración calculados; reporte por recargo 50 % y 100 % |
+| Registro mensual de pago a docentes | Horas × valor hora, retención según régimen (general 10 %, negocio popular 0 %), tipo de comprobante, cuadre de hojas según el sistema contra hojas revisadas | `PaymentSheet.html` → Cómo se calcula |
+| Tabla de precios 2026 | Por programa, modalidad, horario y sede: precio del módulo, horas sincrónicas, precio por hora, inscripción, material por nivel, total con material, one to one (tarifa × horas) | `PreciosMargenes.html` → Tabla de precios, con los precios publicados |
+| Política de horas | Adultos presencial 60 / 52 / 46; adultos virtual 46 / 38 / 34; Kids y Eaglets 80 / 70 / 60 (4 o más, 3 y 2 estudiantes) | `PreciosMargenes.html` → Apertura de cursos y Simulador (`assets/precios.js`) |
+| Nuevos precios de libros | Margen = (precio − costo del proveedor) ÷ precio; nuevo precio para llegar al 27 %, redondeado a 25 centavos | `PreciosMargenes.html` → Margen de libros (columnas Nuevo precio e Incremento) |
+| Informe de indexados (Excel por año y corte) | A cancelar = tarifa del profesor × horas ÷ estudiantes del curso + 20 % de lo cobrado por la sede que vendió; subtotal por sede; el indexado se matricula otra vez con 100 % de descuento y un profesor genérico; vistas activos, inactivos y por cruzar | `IndexadosSedes.html`: fórmula confirmada, columna Cruce y filtro "Por cruzar" |
+| Solicitud de presupuesto por área | Área, periodicidad, tipo de actividad, actividad, descripción, justificación, mes, frecuencia, cantidad, monto, total, respaldo; indicador = ejecutado ÷ aprobado | `Presupuestos.html` → Solicitudes (formulario con esos campos) |
+| Presupuesto de marketing y presupuesto anual | Plan contra ejecutado por rubro y mes, con registro de gastos por proyecto; flujo de caja mensual por grupos de egreso | `Presupuestos.html` → Presupuesto (indicador de ejecución y registro de gastos) |
+| Herramienta de actas e informes | Actas con estados borrador, documento de trabajo y publicada; compromisos con varios responsables y marca de vencido; informes de gestión por área, sede y año, con vistos buenos y control de cambios | `Presupuestos.html` → Compromisos de reuniones e Informes de fin de año |
+
 ## Supuestos (por validar con el cliente)
 
-- Valores de la calculadora de tarifa: bases por perfil, ajuste por sede y méritos son de ejemplo.
-- Fórmula de indexados: parte del profesor (horas × tarifa ÷ estudiantes del curso) más un porcentaje de administración del 20 % sobre lo que cobró la sede que vendió.
-- Política de apertura: 60 horas con 4 o más estudiantes, 52 con 3, 44 con 2.
+- Calculadora de tarifa: las tablas de No certificado, Nativo y Ambato solo se vieron en parte (base $6 y bonos por 800 y 1.600 horas en una; base $4.25 y rendimiento $0.05 en Ambato).
+- Costos del proveedor de libros: son de ejemplo; los reales no se publican.
+- Política de horas de New Edge (56 o 52 horas sincrónicas, la tabla no coincide con su nota) y de Teens presencial.
+- One to one en Ambato.
 - Gastos fijos por modalidad: 12 % presencial, 5 % virtual, 8 % en la empresa; deben salir de los centros de costo de Dora.
 - Aceptar el contrato en el portal equivale a la firma. Si se requiere firma electrónica con un proveedor externo, queda por definir.
-- Horas extras: tipos suplementaria y extraordinaria; el valor lo calcula Contabilidad.
-- Todos los nombres, montos y cursos son ficticios.
+- Horas extras: el valor lo calcula Contabilidad.
+- Todos los nombres, montos por persona y cursos son ficticios.
+
+## Preguntas abiertas que dejó el video
+
+- El simulador de Excel usa precios menores que la tabla 2026 y una columna "precio × 4": qué escenario representa.
+- En la solicitud de presupuesto el total no siempre es cantidad × monto (hay filas mensuales anualizadas): cuál es la regla.
+- La tarifa del profesor del informe de indexados no siempre coincide con la de su ficha: cuál se usa.
+- Umbral del semáforo de ejecución del presupuesto.
 
 ## Migración
 
@@ -58,5 +84,4 @@ Deben conservarse los adjuntos en PDF de TeamDesk: expedientes de profesores y c
 
 - Recibir de Administración las tablas de precios, costos y presupuestos.
 - Validar con Coordinación Académica el flujo de contratación y el contrato por curso.
-- Revisar el video de la sesión: el enlace de Drive no es accesible desde el entorno de trabajo.
 - Temas que no son de la plataforma: cronograma de entregas y facturación del proyecto, y propuesta de rediseño del sitio web.
