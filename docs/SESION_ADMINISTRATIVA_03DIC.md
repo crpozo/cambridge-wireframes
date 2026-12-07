@@ -69,11 +69,14 @@ Con etiqueta "Requerimiento · 3 dic · alcance por validar": el simulador de pr
 - Horas extras: el valor lo calcula Contabilidad.
 - Todos los nombres, montos por persona y cursos son ficticios.
 
-## Preguntas abiertas que dejó el video
+## Dudas del video resueltas por Orkesta (inferidas de los datos; confirmar con Administración)
 
-- El simulador de Excel usa precios menores que la tabla 2026 y una columna "precio × 4": qué escenario representa.
-- En la solicitud de presupuesto el total no siempre es cantidad × monto (hay filas mensuales anualizadas): cuál es la regla.
-- La tarifa del profesor del informe de indexados no siempre coincide con la de su ficha: cuál se usa.
+- **Simulador de Excel con precios menores**: cada precio es el de la tabla 2026 menos 25 % (262 → 196,50; 239 → 179,25; 218 → 163,50; 193 → 144,75), que es el descuento máximo visto en las matrículas. Es el peor caso: cuántos estudiantes hacen falta para pagar al profesor aun con el descuento máximo. La columna "precio × 4" es el ingreso del grupo mínimo que recibe las horas completas (4 estudiantes); la siguiente lo multiplica por los estudiantes ingresados. En la plataforma: campo "Descuento (%)" en el simulador.
+- **Tarifa del profesor en indexados**: se usa la tarifa de la modalidad del curso. El caso cotejado en pantalla (ficha 6,25; informe 5,62) es exactamente la tarifa virtual, 10 % menos que la presencial, y casi todos los indexados son virtuales.
+- **Total de la solicitud de presupuesto**: cantidad × monto × veces al año (anual 1, trimestral 4, mensual 12). La fila mensual de 25 con total 300 lo cumple; la fila de cumpleaños (45 × 5 = 225, marcada mensual) usa como cantidad el total del año, que es la inconsistencia que la plataforma elimina al calcular siempre igual.
+
+## Pregunta abierta
+
 - Umbral del semáforo de ejecución del presupuesto.
 
 ## Migración

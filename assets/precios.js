@@ -8,7 +8,7 @@
   function money(x) { return (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function set(k, t) { var e = box.querySelector('[data-o="' + k + '"]'); if (e) e.textContent = t; }
   function calc() {
-    var gf = v('gf') / 100, h = v('horas'), tar = v('tarifa'), n = v('est'), pr = v('precio'), cl = v('clibro'), pl = v('plibro'), meta = v('meta') / 100;
+    var gf = v('gf') / 100, h = v('horas'), tar = v('tarifa'), n = v('est'), pr = v('precio') * (1 - v('dcto') / 100), cl = v('clibro'), pl = v('plibro'), meta = v('meta') / 100;
     var icur = n * pr, ilib = n * pl, ing = icur + ilib, cprof = h * tar, clib = n * cl, fij = icur * gf, ut = ing - cprof - clib - fij;
     var mar = ing > 0 ? ut / ing : 0, porEst = pr * (1 - gf) + (pl - cl), pe = porEst > 0 ? Math.ceil(cprof / porEst) : 0;
     var den = n * (1 - gf - meta), psug = den > 0 ? (cprof - n * (pl - cl) + meta * n * pl) / den : 0;
