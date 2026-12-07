@@ -273,7 +273,7 @@ textarea.ctl{padding:10px 12px;resize:vertical;min-height:88px}select.ctl{appear
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);align-items:flex-end;position:relative}
 .tab{display:inline-flex;align-items:center;gap:8px;min-height:var(--hit);padding:0 12px;font:inherit;font-size:var(--t-14);color:var(--ink-2);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;text-decoration:none;font-weight:500;white-space:nowrap;transition:color var(--dur-1) var(--ease)}
 .tab:hover{color:var(--ink)}.tab.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
-.tab-more{position:relative;display:inline-flex}.tab-more .menu-pop{left:0;right:auto}
+.tab-more{position:relative;display:inline-flex}.tab-more .menu-pop{left:auto;right:0}
 .panel{flex-direction:column;gap:24px}
 .seg{display:inline-flex;align-self:flex-start;max-width:100%;flex-wrap:wrap;border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden;background:var(--surface)}
 .seg button{min-height:40px;padding:0 14px;border:0;border-left:1px solid var(--line);background:none;font:inherit;font-size:var(--t-14);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}

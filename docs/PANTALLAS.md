@@ -120,3 +120,15 @@ Cambios del 10 nov (rama `prototipo/rematricula-entregas-digitales`, ver `docs/I
 61. **EntregasLibros.html · Entregas de libros** (M7). Entregas con estado (lista, sin stock, sin retirar, entregada), reporte de matriculados sin retirar, alertas de stock por nivel y sede, y explicación del flujo digital. → EntregarLibro, ReciboEntrega.
 62. **EntregarLibro.html · Entregar libro** (M7; pensada para la tablet). Búsqueda de la entrega por estudiante, revisión del libro, firma con el dedo o por QR (simulado) y confirmación. La firma dibujada se guarda en el navegador solo para mostrarla en el recibo de ejemplo. → ReciboEntrega.
 63. **ReciboEntrega.html · Recibo de entrega** (M7). Recibo en PDF con estudiante, libro, fecha, hora, quién entregó y firma; qué pasó al confirmar (ficha, correo, stock). WhatsApp marcado como propuesta fuera de alcance.
+
+## Sesión administrativa (3 dic 2026)
+
+Detalle en `docs/SESION_ADMINISTRATIVA_03DIC.md`.
+
+- **HorasExtras.html · Personal y horas extras** (propuesta fuera de alcance). Registro por QR, aprobación de Administración, reporte del mes a Contabilidad y fichas de colaboradores.
+- **ContratosDocente.html · Contratos docentes por curso**. Un contrato por curso asignado, generado con los datos del curso; el profesor lo acepta en su portal. Vista del profesor y vista administrativa.
+- **NuevoCandidato.html · Nuevo candidato**. Ficha del candidato con documentos obligatorios; desde Contratación de profesores.
+- **PreciosMargenes.html · Precios, costos y márgenes**. Margen de libros, rentabilidad por curso, simulador de precio, apertura de cursos y tabla de precios.
+- **IndexadosSedes.html · Indexados entre sedes**. Cuentas cruzadas entre sedes por estudiantes indexados: lo que cobramos, lo que nos cobran y el saldo.
+- **Presupuestos.html · Presupuestos y compromisos** (propuesta fuera de alcance). Rubros con tope, solicitudes, compromisos de reuniones e informes de fin de año.
+- Cambios en pantallas existentes: calculadora de tarifa y seguimiento de referencias en Detalle de candidato; "Historial entre sedes" en Contratación; "Alertas" en Marcar clase; "Recetas de material" en Programas; justificación obligatoria en Nota de crédito; gift cards y ajuste automático en Inventario.
