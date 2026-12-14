@@ -18,6 +18,7 @@ Repo de wireframes estáticos (HTML/CSS puro, sin build) para la **Plataforma Ca
 - `docs/SESION_ADMINISTRATIVA_03DIC.md`: sesión con Administración (3 dic): horas extras, contratación y contrato docente por curso, calculadora de tarifa, recetas de material, precios y márgenes, indexados entre sedes, presupuestos; dónde vive cada tema, qué es propuesta y supuestos.
 - `docs/RESPALDOS_ADMINISTRATIVOS_14DIC.md`: respaldos que envió Administración el 14 dic (precios y servicios 2026, presupuesto, indexados, horas extras, permisos, actas, informes, formatos de contratación, contrato y hojas de pago): estructura de cada documento, dónde vive y qué faltó. Sin datos reales.
 - `docs/KAWAK_ACTAS_INFORMES.md`: estructura de la herramienta de actas e informes del cliente (tipos de acta, procesos, convocados, compromisos con seguimiento y visto bueno, informes por bloques) y cómo se refleja en `Presupuestos.html`.
+- `docs/CONTROL_GASTOS_14DIC.md`: video del 14 dic sobre el portal de control de gastos y aprobaciones que el cliente usa hoy como piloto en Marketing: qué muestra, qué necesita y cómo vive en `Presupuestos.html` → Control de gastos (`_GAS`, `_REN`).
 - `docs/REQUERIMIENTO_API_TEAMDESK.md`: lo que se pide a Cambridge para extraer las bases TeamDesk por la API (accesos, tablas, adjuntos, reglas de consolidación, operación de la migración).
 - `docs/CONTEXTO_SESION.md`: traspaso completo de la sesión de trabajo (cronología de pedidos, estado del repo, pendientes).
 
