@@ -43,3 +43,16 @@ Fuente: carpeta de respaldos que envió Administración después de la sesión d
 2. Flujo de caja anual: ¿la plataforma debe proyectar la nómina por persona o solo recibir el total de Contabilidad?
 3. One to one en Ambato: la lista de servicios y la tabla de precios no coinciden en el valor por hora.
 4. ¿Qué significa la columna "precio × 4" del simulador?
+
+## Segunda tanda (14 dic, tarde)
+
+| Respaldo | Qué muestra | Dónde vive |
+|---|---|---|
+| Formulario de registro de horas extra (Google Forms) | Sede, trabajador, día de la semana, horario ordinario (catálogo, incluye sábado de jornada ordinaria), día, desde, hasta, aprobado por y trabajo realizado. Reglas: se registra el mismo día, Administración verifica, es personal e intransferible | `HorasExtras.html` → Registro por QR: el formulario usa los mismos campos y nombres |
+| Documentos obligatorios del repositorio del docente | Título, cédula, antecedentes penales, pay scale firmado, RUC, hoja de vida, certificaciones, resultado del mock y demo class; los sube Coordinación Académica al crear el profesor, ya con las aprobaciones | `DetalleCandidato.html` → Documentos habilitantes (se agregaron certificaciones y clase demostrativa) y `DOCS_HABILITANTES` |
+| Lista y detalle de notas de crédito del sistema anterior | Número, estado, fecha, cliente con CI/RUC, dirección, teléfono y correo, comentario, subtotal, total, pagado, estudiante y XML; detalle con factura que modifica e ítems | `Facturas.html` → Notas de crédito: qué guarda cada nota, cómo se traducen los comentarios históricos a las tres causales y migración de consulta |
+| Ingreso y salida manual de inventario | Fecha, acción, proveedor, comisión, notas (número de factura), documento, ítems con cantidad y precio, totales, número IM-año-mes-secuencia, libros pendientes y auditoría | `Movimientos.html` → Movimientos: formulario "Ingreso o salida manual" |
+
+Pregunta nueva: el "traspaso de valores" de una nota de crédito, ¿se trata como anulación con factura nueva?
+
+La herramienta de actas e informes no se revisó en línea: no se tienen las credenciales y no se guardan en el repo.
